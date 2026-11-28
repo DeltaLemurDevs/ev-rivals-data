@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "app": "EV Rivals",
   "market": "UK",
   "currency": "GBP",
@@ -3834,6 +3834,154 @@
       "image": {
         "file": "images/ev2-20261123225222.jpg",
         "fileDark": "images/ev2-20261123225222-dark.jpg",
+        "focus": 0.5,
+        "focusWide": 0.5,
+        "licence": "ai-illustration"
+      }
+    },
+    {
+      "id": "kia-ev9-99kwh-gt-line-s-awd-7-seats",
+      "make": "Kia",
+      "model": "EV9",
+      "version": "99.8 kWh GT-Line S AWD, 7 seats",
+      "modelYear": 2023,
+      "onSale": {
+        "from": 2023,
+        "to": null
+      },
+      "status": "current",
+      "priceBasis": "current",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://www.kia.com/uk"
+      ],
+      "classification": {
+        "segment": "E",
+        "bodyType": "suv",
+        "status": "confirmed"
+      },
+      "extras": {
+        "vehicleToLoad": true,
+        "appleCarPlay": true,
+        "androidAuto": true,
+        "adaptiveCruiseControl": true
+      },
+      "ncap": {
+        "rated": true,
+        "protocol": 2023,
+        "stars": 5,
+        "scores": {
+          "adult": 84,
+          "child": 88,
+          "vru": 76,
+          "assist": 83
+        },
+        "published": "2023-12-06",
+        "source": "https://www.euroncap.com/assessments/kia/ev9/1052/",
+        "checked": "2026-11-18",
+        "status": "confirmed"
+      },
+      "specs": {
+        "price": {
+          "value": 77645,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "range": {
+          "value": 313,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "battery": {
+          "value": 99.8,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "dc": {
+          "value": 350,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "power": {
+          "value": 378,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "torque": {
+          "value": 700,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "zero62": {
+          "value": 5.3,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "top": {
+          "value": 124,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "boot": {
+          "value": 333,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "bootMax": {
+          "value": 2318,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "weight": {
+          "value": 2648,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "insuranceGroup": {
+          "value": 50,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        },
+        "cd": {
+          "value": 0.28,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "length": {
+          "value": 5010,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-11-28"
+          }
+        }
+      },
+      "image": {
+        "file": "images/ev9-20261123175145.jpg",
+        "fileDark": "images/ev9-20261123175145-dark.jpg",
         "focus": 0.5,
         "focusWide": 0.5,
         "licence": "ai-illustration"
