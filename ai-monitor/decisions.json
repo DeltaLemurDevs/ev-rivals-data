@@ -1,0 +1,19 @@
+{
+  "decisions" : {
+    "sec-ai-accept-no-path-allowlist" : {
+      "at" : "2026-11-26T22:19:19Z",
+      "by" : "Mac",
+      "status" : "accepted"
+    },
+    "sec-main-app-missing-privacy-manifest" : {
+      "at" : "2026-11-26T23:19:38Z",
+      "by" : "Mac",
+      "status" : "accepted"
+    },
+    "sec-main-app-one-bad-car-blocks-update" : {
+      "at" : "2026-11-26T23:00:54Z",
+      "by" : "Mac",
+      "status" : "accepted"
+    }
+  }
+}
