@@ -1,5 +1,15 @@
 {
   "decisions" : {
+    "fix-ev2-price" : {
+      "at" : "2026-11-23T08:03:31Z",
+      "by" : "iPhone",
+      "status" : "accepted"
+    },
+    "fix-ev9-price" : {
+      "at" : "2026-11-23T08:04:42Z",
+      "by" : "iPhone",
+      "status" : "accepted"
+    },
     "sec-ai-accept-no-path-allowlist" : {
       "at" : "2026-11-26T22:19:19Z",
       "by" : "Mac",
@@ -13,6 +23,31 @@
     "sec-main-app-one-bad-car-blocks-update" : {
       "at" : "2026-11-26T23:00:54Z",
       "by" : "Mac",
+      "status" : "accepted"
+    },
+    "sec-ncap-link-label-any-host" : {
+      "at" : "2026-11-24T15:54:47Z",
+      "by" : "iPhone",
+      "status" : "accepted"
+    },
+    "sec-xcuserdata-committed" : {
+      "at" : "2026-11-24T22:16:57Z",
+      "by" : "iPhone",
+      "status" : "accepted"
+    },
+    "trim-kia-ev2-42kwh-first-edition" : {
+      "at" : "2026-11-24T08:26:24Z",
+      "by" : "iPhone",
+      "status" : "accepted"
+    },
+    "trim-kia-ev2-61kwh-gt-line" : {
+      "at" : "2026-11-23T22:28:18Z",
+      "by" : "iPhone",
+      "status" : "accepted"
+    },
+    "trim-kia-ev2-61kwh-gt-line-s" : {
+      "at" : "2026-11-23T22:31:18Z",
+      "by" : "iPhone",
       "status" : "accepted"
     }
   }
