@@ -3,7 +3,7 @@
   "lastRun": "2026-11-26T06:48:40Z",
   "checked": {
     "cardata": "2026-11-26T06:48:40Z",
-    "secure": "2026-11-24T15:51:40Z"
+    "secure": "2026-11-28T23:04:04Z"
   },
   "lastRunCars": [
     "ev6",
@@ -774,6 +774,69 @@
           }
         ]
       }
+    },
+    {
+      "id": "sec-main-app-car-photo-no-size-limit",
+      "createdAt": "2026-11-28T23:04:04Z",
+      "title": "[Medium risk] One huge car photo could make the main app crash on every launch",
+      "message": "Risk: Medium. The main app loads car photos at full size with no limit, so one oversized photo could crash it for everyone. #security",
+      "detail": "When the main app downloads a car photo, it accepts a picture of any size and keeps the full-size version in memory, even for small thumbnails. The Admin app always shrinks photos before uploading, but if a very large photo ever reached the car data online some other way (for example added by hand on GitHub), phones could run out of memory and the app would close itself. Because the photo is also saved on the phone, it would keep crashing each time it opens, even offline. The fix makes the app refuse photos that are too big and shrink the rest to the size actually shown on screen. Small, safe change; photos should look the same.",
+      "confidence": "medium",
+      "sources": [
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Views/CarImageLoader.swift#L59-L87",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Views/CarCardHeader.swift#L315-L330",
+        "https://developer.apple.com/documentation/imageio/cgimagesource/kcgimagesourcethumbnailmaxpixelsize"
+      ],
+      "carId": null,
+      "changes": null,
+      "xcodePrompt": "Main app only (EV Rivals target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In CarImageLoader.swift, load(file:url:) downloads a car photo with URLSession, turns the whole file into an image with PlatformImage(data:), and saves it to the Caches folder with no limit on file size or pixel size. The full-resolution image is then drawn even in small thumbnails (CarCardHeader.swift). Photos come from a public data repo, so one very large image (big file, or a small file that expands to huge pixel dimensions) could use all the phone's memory and crash the app — and because it's cached on disk it would crash again on every launch.\n\nWHAT TO DO:\n1. In CarImageLoader, after downloading, refuse the photo (return nil, don't cache it) if the HTTP status isn't 200, the Content-Type isn't an image, or the data is larger than about 5 MB.\n2. Instead of PlatformImage(data:), make the image with ImageIO: CGImageSourceCreateWithData, check the pixel width/height from CGImageSourceCopyPropertiesAtIndex and refuse anything over about 6000 pixels on either side, then create it with CGImageSourceCreateThumbnailAtIndex using kCGImageSourceCreateThumbnailFromImageAlways, kCGImageSourceCreateThumbnailWithTransform and kCGImageSourceThumbnailMaxPixelSize of about 1600.\n3. Use the same safe loading when reading a photo back from the disk cache, and if a cached file fails the checks, delete it.\n4. Do the image decoding off the main thread (for example in a nonisolated static helper called from a detached task), then return the finished image.\n5. Add tests in EV RivalsTests (Swift Testing) for the helper: a normal small JPEG loads; random bytes return nil; an image larger than the pixel limit returns nil.\n\nMUST NOT CHANGE: photo addresses (CarImage.url), the cache folder location and file names, the photo framing/focus, and the Admin app's PhotoProcessor.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
+    },
+    {
+      "id": "sec-main-app-lenient-decode-drops-most-cars",
+      "createdAt": "2026-11-28T23:04:04Z",
+      "title": "[Medium risk] A badly damaged car list can quietly replace the good one on phones",
+      "message": "Risk: Medium. If most cars in the online list can't be read, the main app quietly shows just the few that can and saves that over the good copy. #security",
+      "detail": "The main app now skips any car it can't read, so one bad car no longer blocks updates. But there is no limit: if a change to the file's layout made almost every car unreadable, the app would accept a list with only two cars, save it over the good copy on the phone, and show no warning. Users would see their owned cars, favourites and comparisons vanish until a fixed file is published. The fix makes the app ignore a download that loses a large share of the cars it already had, and keep the old list instead. Small, safe change.",
+      "confidence": "medium",
+      "sources": [
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Model/CarRepository.swift#L60-L73",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Model/CarRepository.swift#L86-L98",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Model/CarRepository.swift#L122-L129",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Model/AppModel.swift#L193-L206"
+      ],
+      "carId": null,
+      "changes": null,
+      "xcodePrompt": "Main app only (EV Rivals target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In CarRepository.swift, decodeLenient skips every car that can't be decoded (the Lossy wrapper) and only refuses the file if fewer than 2 cars are left. downloadLatest then saves the file over the good saved copy. So a cars.json where most cars fail to decode (for example after a format change) is accepted and saved, users' owned/favourite cars disappear from every screen, and the status line doesn't warn, because AppModel.changes(from:to:) only counts added or changed cars, not removed ones.\n\nWHAT TO DO:\n1. Make decodeLenient also report how many cars it skipped (for example return the catalog plus a skipped count, or add a separate function), without changing decodeChecked.\n2. In downloadLatest, treat the download as unreadable (return .unreadable and do NOT save it) if more than a quarter of the cars in the file were skipped.\n3. Also treat it as unreadable if it would drop more than half of the car ids in the list the app currently has (pass the current ids in, or do this check in AppModel before applying).\n4. Keep showing the existing list when this happens, with the normal 'couldn't be read' status line.\n5. Add tests in EV RivalsTests (Swift Testing), next to CarRepositoryDecodeTests: a file with 1 bad car out of 10 still loads 9; a file with 8 bad cars out of 10 is refused.\n\nMUST NOT CHANGE: decodeChecked must stay strict (the Admin app uses it before saving to GitHub). One bad car must still not block the rest. Don't change UserDefaults keys.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
+    },
+    {
+      "id": "sec-xcode-prompt-copy-hides-extra-lines",
+      "createdAt": "2026-11-28T23:04:04Z",
+      "title": "[Low risk] Copy instruction copies more than the box shows",
+      "message": "Risk: Low. The Copy instruction button copies the whole text, but the box only shows the first 8 lines unless you tap Show all. #security",
+      "detail": "In the Admin app's AI Monitor, each code suggestion has an instruction you copy into Xcode's AI assistant, which can change your app's code. The box shows only the first 8 lines, but the Copy button copies everything, including lines you haven't seen. The instructions come from a file online, so if that file were ever changed by mistake or by someone else, unexpected instructions could go into Xcode without you noticing. The fix shows the full text (or how many lines are hidden) before you can copy it. Small, safe change. Until then, tap Show all and read the whole instruction before copying.",
+      "confidence": "medium",
+      "sources": [
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AIMonitorSheets.swift#L339-L405",
+        "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+      ],
+      "carId": null,
+      "changes": null,
+      "xcodePrompt": "Admin app only (EV Rivals Admin target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In AIMonitorSheets.swift, the private XcodeInstruction view shows the instruction with lineLimit(8) until 'Show all' is tapped, but the 'Copy instruction' button copies the whole prompt. The prompt comes from ai-monitor/suggestions.json in a repo that other tools write to, and it gets pasted into an AI assistant that can edit code, so hidden lines could carry instructions I never read.\n\nWHAT TO DO:\n1. When the text is longer than 8 lines and hasn't been expanded, show a clear note above the Copy button such as 'X more lines hidden — tap Show all to read everything before copying'.\n2. Make the first tap on 'Copy instruction' expand the text if it's still collapsed (instead of copying), and only copy once the whole text has been shown.\n3. Keep the 'Copied ✓' feedback as it is.\n\nMUST NOT CHANGE: how suggestions are downloaded or saved, Accept/Dismiss, and the rest of the detail sheet.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
+    },
+    {
+      "id": "sec-main-app-load-error-never-clears",
+      "createdAt": "2026-11-28T23:04:04Z",
+      "title": "[Low risk] 'Couldn't be loaded' message stays even after the list loads",
+      "message": "Risk: Low. If the first launch fails to load the car list, the error message stays on screen even after a later retry works. #security",
+      "detail": "If the main app can't find any car list when it starts (no saved copy and no connection), it shows an error message. If the user then retries and the download works, the cars are loaded but the error message never goes away, so the app looks broken until it's closed and reopened. This is unlikely because the app also has a built-in copy of the list, but it's a simple fix. The fix clears the error as soon as a list has loaded. Very small, safe change.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Model/AppModel.swift#L112-L116",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/ContentView.swift#L157-L160"
+      ],
+      "carId": null,
+      "changes": null,
+      "xcodePrompt": "Main app only (EV Rivals target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In AppModel.swift, load() sets loadError when nothing could be loaded, but nothing ever sets it back to nil. ContentView's page checks loadError before isLoaded, so after a later successful download (from tapping the status line) the cars are loaded but the error text is still shown until the app restarts.\n\nWHAT TO DO:\n1. In AppModel, set loadError = nil whenever a catalog is applied successfully (for example at the end of apply(_:) or wherever isLoaded becomes true).\n2. In ContentView's page, check isLoaded first, so the loaded pages show whenever cars are available, and only show the error text when nothing is loaded.\n\nMUST NOT CHANGE: the loading order (saved copy, then bundled file, then download), the status line wording, and UserDefaults keys.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
     }
   ]
 }
