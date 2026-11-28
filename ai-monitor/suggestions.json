@@ -464,118 +464,65 @@
       }
     },
     {
-      "id": "sec-ai-accept-no-path-allowlist",
-      "createdAt": "2026-11-24T15:51:40Z",
-      "title": "[Medium risk] Accepting an AI suggestion can change any field in a car",
-      "message": "Risk: Medium. Accept writes whatever field a suggestion names to cars.json on GitHub, including the car's id or photo file, with no list of allowed fields and no check that the value type stays the same. #security",
-      "detail": "File: EV Rivals Admin/AIMonitorApply.swift, lines 18–73 (applySuggestion). What's wrong: each change's \"path\" (e.g. \"specs.price.value\") comes straight from suggestions.json. The only checks are that the field exists, that its current value equals \"from\", and that the finished file still decodes. So a suggestion with path \"id\", \"image.file\", \"sources\" or \"status\" (to any text, e.g. \"banana\") would be committed. A number could also be swapped for text where the decoder doesn't mind. The duplicate-a-trim feature already has an allow list (isAllowedDuplicatePath, lines 115–125), but normal Accept doesn't use one. Also, in AIMonitorView.swift lines 245–256, swiping Accept on a \"high\" confidence suggestion commits straight away without showing it, and \"confidence\" is just text in the file. Why it matters: suggestions.json is written by an automated AI job that reads web pages. A bad run, or anyone else who gets write access to ev-rivals-data, could make one tap break users' Owned ticks (README says ids must never change) or point a car at the wrong photo. How to fix: at the top of the safety-check loop (line 37), add: `guard Self.isAllowedDuplicatePath(change.path), change.path != \"make\", change.path != \"model\" else { return .changedSince(\"\\(change.path) can't be changed by a suggestion.\") }` (or write a separate isAllowedChangePath list). Also check the type stays the same: add a small helper `func sameKind(_ a: JSONValue, _ b: JSONValue) -> Bool { switch (a, b) { case (.string, .string), (.number, .number), (.bool, .bool), (.null, _), (_, .null): true; default: false } }` and `guard sameKind(change.from, change.to) else { return .changedSince(\"\\(change.path) would change type.\") }`. Optionally make swipe-Accept always open the pop-up first.",
-      "confidence": "high",
-      "sources": [
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AIMonitorApply.swift#L18-L73",
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AIMonitorApply.swift#L115-L125",
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AIMonitorView.swift#L245-L256",
-        "https://owasp.org/www-project-mobile-top-10/2023-risks/m4-insufficient-input-output-validation"
-      ],
-      "carId": null,
-      "changes": null
-    },
-    {
-      "id": "sec-main-app-one-bad-car-blocks-update",
-      "createdAt": "2026-11-24T15:51:40Z",
-      "title": "[Medium risk] One unexpected value in cars.json stops every user's app updating",
-      "message": "Risk: Medium. The main app decodes cars.json all-or-nothing, so one car with a new photo licence type or a missing field makes every phone keep its old list and show \"Offline\". #security",
-      "detail": "File: EV Rivals/Model/CarRepository.swift, lines 396–424, and EV Rivals/Model/CarImage.swift, lines 497 and 502–505. What's wrong: decodeChecked uses JSONDecoder on the whole CarCatalog. CarImageLicence is a fixed list (own, unsplash, permission, ai-illustration) and is decoded with `decodeIfPresent(CarImageLicence.self…)`, which THROWS for any other text rather than returning nil. So if you ever add a new licence (say \"cc-by\") in the Admin app, every copy of the main app already on people's phones fails the whole download. The same happens for one car with a missing \"status\" or a figure that isn't a number. downloadLatest then returns nil and the status line says \"Offline · saved data\" even though the phone is online, forever, until users update the app. Why it matters: this is the public app, so one data change can quietly freeze every user's car list. How to fix (paste into Xcode's assistant): 1) In CarImage.init(from:), change the licence line to `licence = (try? c.decodeIfPresent(String.self, forKey: .licence)).flatMap { $0.flatMap(CarImageLicence.init(rawValue:)) }` so an unknown licence just becomes nil. 2) Ask the assistant to decode the \"cars\" array leniently: wrap each car in a small `struct Lossy<T: Decodable>: Decodable { let value: T?; init(from d: Decoder) { value = try? T(from: d) } }` and keep only the cars that decoded (the Admin app's SuggestionsFile already does this with LossySuggestion). 3) Optionally show \"Data couldn't be read\" instead of \"Offline\" when the download worked but decoding failed.",
-      "confidence": "high",
-      "sources": [
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Model/CarRepository.swift#L396-L424",
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Model/CarImage.swift#L490-L505"
-      ],
-      "carId": null,
-      "changes": null
-    },
-    {
       "id": "sec-ipad-editor-edits-lost-on-store-change",
       "createdAt": "2026-11-24T15:51:40Z",
       "title": "[Medium risk] iPad: unsaved typing in the car editor can vanish without warning",
       "message": "Risk: Medium. On iPad the editor is rebuilt whenever the stored copy of that car changes (for example after saving its photo or accepting a suggestion), which wipes edits you haven't saved yet. #security",
-      "detail": "File: EV Rivals Admin/ContentView.swift, lines 197–201 and 296–300. What's wrong: the editor has `.id(EditorKey(car: car, reset: resetCount))`, and EditorKey contains the whole Car value. When anything changes that car in the store — saving or removing a photo in the editor's own Photo section (commitPhoto → adoptPhotoCommit in AdminStore.swift lines 484–504 changes car.image), accepting an AI suggestion for it, a reload, or swipe-Discontinue in the list — SwiftUI throws the old editor away and makes a new one, so its @State form (typed but unsaved price, figures, etc.) is reset. The 'unsaved edits' warning only runs when you pick another car or tab. Why it matters: silent loss of your edits. Example: type a new price, then save a photo for the same car — the price edit disappears. How to fix: key the editor on the car's id instead of the whole car, e.g. change EditorKey to `let carID: String; let reset: Int` and use `.id(EditorKey(carID: car.id, reset: resetCount))`. Then, inside CarEditView, when the stored car's photo changes, update only the photo part of `start`/`form` (ask the assistant: \"when `car.image` changes, copy it into start and form without resetting other fields\").",
+      "detail": "On iPad, the car editor starts again from scratch whenever the saved copy of that car changes, for example when you save its photo or accept an AI suggestion for it. Anything you had typed but not yet saved (a new price, say) disappears without a warning. You'd only notice when the figure you typed is back to the old one. The fix makes the editor stay open for the same car and only refresh the photo part when the photo changes. Medium-sized change, so it's split into two steps you can test one at a time.",
       "confidence": "medium",
       "sources": [
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/ContentView.swift#L197-L201",
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/ContentView.swift#L296-L300",
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AdminStore.swift#L484-L504"
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/ContentView.swift#L192-L199",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/ContentView.swift#L292-L295",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AdminStore.swift#L484-L505"
       ],
       "carId": null,
-      "changes": null
+      "changes": null,
+      "xcodePrompt": "Admin app only (EV Rivals Admin target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In ContentView.swift (the iPad split view, the `detail` property), the car editor has .id(EditorKey(car: car, reset: resetCount)), and EditorKey holds the whole Car value. Whenever the stored car changes — saving or removing a photo in the editor's own Photo section (AdminStore.commitPhoto → adoptPhotoCommit), accepting an AI suggestion for that car, or a reload — SwiftUI throws the editor away and builds a new one, so its unsaved form (@State in CarEditView) is reset with no warning.\n\nDo this in TWO STAGES and stop after each so I can test.\n\nSTAGE 1:\n1. Change EditorKey to hold only the car's id and the reset count (for example `let carID: String; let reset: Int`) and use `.id(EditorKey(carID: car.id, reset: resetCount))`.\n2. Make sure Save and Cancel still give a fresh editor (they already bump resetCount — check this still happens after Save; if Save relied on the car value changing, bump resetCount there too).\n\nSTAGE 2:\n3. In CarEditView, when the stored car's photo (image) changes while the editor is open, copy the new photo into the editor's starting car (`start`) without touching any other field the user has typed, so hasEdits and the Undo button stay correct.\n4. If the stored car changes in any other way while there are unsaved edits (for example an AI suggestion was accepted for it), show a short message in the editor such as 'This car was updated elsewhere — Save will keep your edits' instead of silently replacing them.\n\nMUST NOT CHANGE: the iPhone editor (sheet), the unsaved-edits warning when picking another car or tab, publishing, and how photos are committed to GitHub.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
     },
     {
       "id": "sec-unsaved-photo-lost-on-editor-save",
       "createdAt": "2026-11-24T15:51:40Z",
       "title": "[Medium risk] A picked but unsaved photo is dropped when you tap Save or Cancel",
       "message": "Risk: Medium. The editor's Save and Cancel buttons don't know about a photo you've picked and framed but not yet saved with the Photo section's own button, so it is silently thrown away. #security",
-      "detail": "Files: EV Rivals Admin/CarEditView.swift, line 104 (hasEdits) and lines 225–247 (Cancel / Save); EV Rivals Admin/CarPhotoSection.swift, lines 20–34 (the photo's own @State). What's wrong: hasEdits only compares the text form with the car as opened. The new photo, dark photo, focus, credit and licence live only inside CarPhotoSection and are uploaded only by that section's save button. Tapping the top Save closes the editor (or rebuilds it on iPad) and Cancel doesn't ask \"Discard?\", so the picked photo is lost with no message. Why it matters: lost work and confusion about whether the photo was published. How to fix: have CarPhotoSection report that it has an unsaved photo, e.g. a `@Binding var hasUnsavedPhoto: Bool` set to `newPhoto != nil || newDark != nil`, and in CarEditView use `hasEdits || hasUnsavedPhoto` for the Cancel confirmation and `.interactiveDismissDisabled`. For Save, either disable it while a photo is unsaved or show \"Save the photo first\".",
+      "detail": "In the Admin app's car editor, the photo has its own separate save button. If you choose and frame a new photo but then tap the main Save or Cancel button at the top, the photo is quietly thrown away and never uploaded. The app doesn't ask \"Discard?\" because it only checks the typed fields, not the photo. You'd think the photo was saved when it wasn't. The fix makes the editor notice an unsaved photo and ask before closing. Small, safe change.",
       "confidence": "medium",
       "sources": [
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/CarEditView.swift#L104",
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/CarEditView.swift#L225-L247",
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/CarPhotoSection.swift#L20-L34"
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/CarEditView.swift#L102-L104",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/CarEditView.swift#L224-L250",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/CarPhotoSection.swift#L16-L50"
       ],
       "carId": null,
-      "changes": null
-    },
-    {
-      "id": "sec-main-app-missing-privacy-manifest",
-      "createdAt": "2026-11-24T15:51:40Z",
-      "title": "[Medium risk] Main app has no privacy manifest but uses UserDefaults",
-      "message": "Risk: Medium. Apple requires a PrivacyInfo.xcprivacy file declaring why an app uses UserDefaults, and none is in the project, so App Store uploads can be flagged or rejected. #security",
-      "detail": "File: EV Rivals/Model/AppModel.swift, lines 54–60 (and the other defaults.set / defaults.string calls around lines 95–104); no PrivacyInfo.xcprivacy anywhere in the repo. What's wrong: UserDefaults is one of Apple's \"required reason\" APIs. Since May 2024 App Store Connect expects apps that use it to include a privacy manifest naming the reason. What's stored is harmless (owned car ids, favourites, sort choices, appearance), so this is about passing review, not a leak. How to fix: in Xcode choose File > New > File… > App Privacy, name it PrivacyInfo, add it to the EV Rivals target. Under \"Privacy Accessed API Types\" add \"User Defaults\" with reason \"CA92.1\" (access info from the same app). Set \"Privacy Tracking Enabled\" to NO and leave \"Collected Data Types\" empty (the app collects nothing).",
-      "confidence": "medium",
-      "sources": [
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Model/AppModel.swift#L54-L60",
-        "https://developer.apple.com/documentation/bundleresources/privacy-manifest-files/describing-use-of-required-reason-api"
-      ],
-      "carId": null,
-      "changes": null
+      "changes": null,
+      "xcodePrompt": "Admin app only (EV Rivals Admin target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In CarEditView.swift, hasEdits only compares the text form (built vs start). A new light or dark photo, and edited focus/credit/licence, live only in CarPhotoSection's own @State and are uploaded only by that section's own save button. So tapping the top Save closes the editor, and Cancel closes without asking 'Discard?', silently dropping the picked photo. Swipe-to-close a sheet isn't blocked either (interactiveDismissDisabled uses hasEdits only).\n\nWHAT TO DO:\n1. Let CarPhotoSection tell its parent when it has unsaved photo changes (its existing isEditing value: a new photo, a new dark photo, or edited details). A @Binding or a preference key is fine — pick whichever fits the existing code best (CarEditView already uses EditorHasEditsKey).\n2. In CarEditView, add something like hasUnsavedPhoto and use `hasEdits || hasUnsavedPhoto` for: the Cancel 'Discard?' question, interactiveDismissDisabled, and the EditorHasEditsKey preference (so the iPad warns when picking another car).\n3. For the top Save/Add button: if there is an unsaved photo, don't close; show a short message 'Save or cancel the photo first' near the photo section instead.\n4. Change the Discard question's text to mention the photo when it's the photo that is unsaved.\n\nMUST NOT CHANGE: how the photo is processed or committed to GitHub, the photo section's own Save button, and the form fields.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
     },
     {
       "id": "sec-ai-source-links-any-scheme",
       "createdAt": "2026-11-24T15:51:40Z",
       "title": "[Low risk] AI suggestion source links open any kind of address",
       "message": "Risk: Low. Links in a suggestion's Sources list are made tappable for any URL type (tel:, sms:, shortcuts:, app links), not just web pages, and are labelled only with the host, which can hide what a tap does. #security",
-      "detail": "File: EV Rivals Admin/AIMonitorSheets.swift, lines 106–112. What's wrong: `if let url = URL(string: address) { Link(destination: url) { Label(AdminStore.host(address) ?? address …) } }` accepts any scheme. The text comes from suggestions.json, which is written by an automated job. A source like `shortcuts://run-shortcut?name=…` or `tel:…` would be a one-tap action with a misleading label. Why it matters: small, but it's untrusted text turned into an action on Nick's phone that holds the GitHub token. How to fix: only make a link for web addresses: `if let url = URL(string: address), [\"https\", \"http\"].contains(url.scheme?.lowercased() ?? \"\"), url.host() != nil { Link(...) } else { Text(address) ... }`. CarEditView.shortSource already does a check like this.",
+      "detail": "In the Admin app's AI Monitor, the list of sources under a suggestion turns any address into a tappable link, not just web pages. Some addresses don't open a website but make the phone do something, like start a call, send a text or run a shortcut, and the link label wouldn't make that clear. The suggestions come from a file online, so a bad entry could make one tap do something unexpected on the phone that holds your GitHub key. The fix only makes normal web addresses tappable and shows anything else as plain text. Small, safe change.",
       "confidence": "high",
       "sources": [
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AIMonitorSheets.swift#L106-L112"
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AIMonitorSheets.swift#L128-L144",
+        "https://developer.apple.com/documentation/swiftui/link"
       ],
       "carId": null,
-      "changes": null
+      "changes": null,
+      "xcodePrompt": "Admin app only (EV Rivals Admin target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In AIMonitorSheets.swift, the sources(_:) function in MonitorDetailSheet makes a Link for any address that URL(string:) accepts. The addresses come from ai-monitor/suggestions.json, so a source like tel:, sms:, shortcuts:// or another app's link would become a one-tap action, labelled only with a host name.\n\nWHAT TO DO:\n1. Only make a Link when the address's scheme, lowercased, is exactly \"https\" or \"http\" AND it has a non-empty host.\n2. Otherwise show the address as plain, non-tappable text (the existing else branch).\n3. Put the check in a small static helper (for example on AdminStore next to host(_:)) so it can be reused, and use it here.\n4. No tests are needed: EV RivalsTests can't see Admin app files. Instead, tell me how to check these by hand: https://www.kia.com/uk and http://example.com should be links; tel:123, shortcuts://run, javascript:alert(1) and httpx://a should be plain text.\n\nMUST NOT CHANGE: how suggestions are downloaded, Accept/Dismiss, and the rest of the sheet's layout.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
     },
     {
       "id": "sec-ncap-link-label-any-host",
       "createdAt": "2026-11-24T15:51:40Z",
       "title": "[Low risk] \"View on euroncap.com\" link can point to any website",
       "message": "Risk: Low. The NCAP sheet in the main app always labels the source link \"View on euroncap.com\" but opens whatever address is in cars.json, including plain http and other sites. #security",
-      "detail": "File: EV Rivals/Views/NcapSheet.swift, lines 120–121. What's wrong: `if let source = ncap.source, let url = URL(string: source), url.scheme?.hasPrefix(\"http\") == true { Link(\"View on euroncap.com\", destination: url) }`. The label is fixed text, so a typo or a bad value in cars.json sends users somewhere else while the button promises Euro NCAP. hasPrefix(\"http\") also lets through odd schemes like \"httpx:\" and insecure http. How to fix: require https and the Euro NCAP host, or show the real host: `if let source = ncap.source, let url = URL(string: source), url.scheme == \"https\", let host = url.host(), host == \"euroncap.com\" || host.hasSuffix(\".euroncap.com\") { Link(\"View on euroncap.com\", destination: url) }`.",
+      "detail": "In the main app, the safety rating (NCAP) screen has a button that always says \"View on euroncap.com\", but it opens whatever address is stored for that car. If the address had a typo or pointed at another website, people would be taken somewhere other than what the button promises, possibly over an unsecured connection. The fix only shows the button when the address really is a secure Euro NCAP page, and shows the real website name otherwise. Small, safe change.",
       "confidence": "high",
       "sources": [
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Views/NcapSheet.swift#L120-L121"
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals/Views/NcapSheet.swift#L120-L124"
       ],
       "carId": null,
-      "changes": null
-    },
-    {
-      "id": "sec-xcuserdata-committed",
-      "createdAt": "2026-11-24T15:51:40Z",
-      "title": "[Low risk] Personal Xcode files (xcuserdata) are committed to the repo",
-      "message": "Risk: Low. Two files under xcuserdata/nickramsay.xcuserdatad are in git, and the repo has no .gitignore, so personal Xcode settings (and your Mac user name) get committed. #security",
-      "detail": "Files: EV Rivals.xcodeproj/xcuserdata/nickramsay.xcuserdatad/xcschemes/xcschememanagement.plist and EV Rivals.xcodeproj/project.xcworkspace/xcuserdata/nickramsay.xcuserdatad/WorkspaceSettings.xcsettings. What's wrong: these are per-user Xcode files. They hold nothing secret today, but without a .gitignore, other local files (breakpoints, .DS_Store, a future Secrets.xcconfig or exported .p8 key) could be committed by accident. How to fix: add a file called .gitignore at the top of the repo containing:\nxcuserdata/\n.DS_Store\n*.xcconfig.local\nDerivedData/\nThen in Terminal in the repo folder run `git rm -r --cached \"EV Rivals.xcodeproj/xcuserdata\" \"EV Rivals.xcodeproj/project.xcworkspace/xcuserdata\"` and commit. (Xcode's Source Control menu can't do the rm --cached step.)",
-      "confidence": "high",
-      "sources": [
-        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals.xcodeproj/xcuserdata/nickramsay.xcuserdatad/xcschemes/xcschememanagement.plist",
-        "https://github.com/github/gitignore/blob/main/Swift.gitignore"
-      ],
-      "carId": null,
-      "changes": null
+      "changes": null,
+      "xcodePrompt": "Main app only (EV Rivals target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In NcapSheet.swift, the source link is shown with `url.scheme?.hasPrefix(\"http\") == true` and the fixed label \"View on euroncap.com\". That accepts insecure http and odd schemes like httpx:, and the label promises Euro NCAP even if cars.json points at a different website.\n\nWHAT TO DO:\n1. Only show the link when the scheme, lowercased, is exactly \"https\" and the host is \"euroncap.com\" or ends with \".euroncap.com\".\n2. If it's a valid https address on a different host, show the link with the real host as its label, e.g. \"View on example.com\" (strip a leading \"www.\").\n3. Anything else (http, other schemes, unreadable text): show no link.\n4. Put the check in a small helper function in the main app's Model or Views folder and add Swift Testing tests in EV RivalsTests: https://www.euroncap.com/en/results/kia/ev3 → Euro NCAP label; https://example.com/x → 'View on example.com'; http://www.euroncap.com → no link; httpx://euroncap.com → no link; https://euroncap.com.evil.com → shows 'View on euroncap.com.evil.com', not the Euro NCAP label.\n\nMUST NOT CHANGE: the rest of the NCAP sheet, the scoring, and the Admin app (the shared Model files must stay the same for the Admin target).\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
     },
     {
       "id": "trim-kia-ev9-99kwh-gt-line-awd",
