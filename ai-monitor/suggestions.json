@@ -3,7 +3,7 @@
   "lastRun": "2026-11-26T06:48:40Z",
   "checked": {
     "cardata": "2026-11-26T06:48:40Z",
-    "secure": "2026-11-29T06:57:16.783Z"
+    "secure": "2026-11-30T12:07:44Z"
   },
   "lastRunCars": [
     "ev6",
@@ -798,6 +798,38 @@
       "carId": null,
       "changes": null,
       "xcodePrompt": "Admin app only (EV Rivals Admin target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In AIMonitorApply.swift, the local year() helper in apply(_:to:) converts a finite whole Double to Int without checking its range. A large finite value can trap during duplicateProblems/buildDuplicate validation, before the user can safely reject the suggestion.\n\nWHAT TO DO:\n1. Check that the proposed year is finite, whole and within 1900...2100 before converting it, using Int(exactly:) as an additional safeguard. Match the existing year range in valueProblem.\n2. Return a readable validation error for invalid modelYear, onSale.from and onSale.to values. Preserve the existing null handling for onSale.to.\n3. Add Swift Testing regression tests in EV RivalsTests for valid years, fractional years, out-of-range years and extremely large finite numbers. If the Admin-only helper is not accessible to the test target, use a small testable validation helper without weakening shared model validation.\n\nMUST NOT CHANGE: suggestion acceptance rules, shared model strictness, normal trim creation, GitHub writes or unrelated features.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
+    },
+    {
+      "id": "sec-deleted-car-id-reused-keeps-owned-ticks",
+      "createdAt": "2026-11-30T12:07:44Z",
+      "title": "[Low risk] A deleted car's ID can be given to a different car",
+      "message": "Risk: Low. After you delete a car, the Admin app lets a new car take the same ID, so people's Owned and Favourite ticks could jump to it. #security",
+      "detail": "Every car has a permanent ID (its name tag behind the scenes), and people's Owned and Favourite ticks are saved on their phones against that ID. Your data rules say an ID must never be reused, but once a deleted car is published, the Admin app allows a new car to use the same ID again. If that ever happens, anyone who had ticked the old car would suddenly see the new, different car ticked as owned or favourite. The fix makes the Admin app remember deleted IDs and refuse them for new cars. Small, safe change.",
+      "confidence": "medium",
+      "sources": [
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AdminStore.swift#L102-L106",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AdminStore.swift#L330-L333",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/Draft.swift#L284-L291",
+        "https://github.com/DeltaLemurDevs/ev-rivals-data/blob/main/README.md#each-car"
+      ],
+      "carId": null,
+      "changes": null,
+      "xcodePrompt": "Admin app only (EV Rivals Admin target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: The data README says a car's id is permanent and must never be reused, because the main app saves people's Owned and Favourite ticks against it. But in AdminStore, `takenIDs` only contains ids that are in cars.json now (plus newer-on-GitHub and draft-added cars), and the delete message in `changes` even says the id \"can be used again after publishing\". So after a delete is published, CarValidator.idProblem lets a new car take the old id.\n\nWHAT TO DO:\n1. Keep a list of retired ids that can never be used again. The simplest safe way: when a draft with deleted cars is published (AdminStore.publish), add those ids to a small list saved on the device (for example in Application Support next to the draft). Better, if easy: also add a top-level \"retiredIds\" list to cars.json via CarsFileWriter so every device knows — but only if the main app's decoding ignores unknown keys (check CarCatalog and the lenient decoder; do NOT make the main app require it).\n2. Include the retired ids in `takenIDs`, so CarValidator.idProblem says the id was used by a deleted car.\n3. Change the wording in the deleted-car change line so it no longer says the id can be used again.\n4. Add tests in EV RivalsTests (Swift Testing) for idProblem refusing a retired id.\n\nMUST NOT CHANGE: the main app's behaviour, the strict checking in decodeChecked, or how existing cars are published.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
+    },
+    {
+      "id": "sec-duplicate-trim-marked-done-before-publish",
+      "createdAt": "2026-11-30T12:07:44Z",
+      "title": "[Low risk] A missing-trim suggestion is marked done everywhere before the trim is published",
+      "message": "Risk: Low. Adding a missing trim marks the suggestion done on all your devices even though the new car is only an unsaved draft on one of them. #security",
+      "detail": "When you use Duplicate and apply on a missing-trim suggestion, the new car only goes into your draft (unsaved changes kept on that one device). But the suggestion is marked done straight away, and that is shared with your other devices. If you later discard that draft, or publish from a different device, the new trim never reaches the car list, yet the suggestion stays done and the daily check won't suggest it again. The fix only marks the suggestion done once the new car has actually been published, or keeps it open with an 'in your draft' label until then. Bigger change — do it in two steps.",
+      "confidence": "medium",
+      "sources": [
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AIMonitorView.swift#L157-L162",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/main/EV%20Rivals%20Admin/AIMonitor.swift#L543-L570"
+      ],
+      "carId": null,
+      "changes": null,
+      "xcodePrompt": "Admin app only (EV Rivals Admin target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In AIMonitorView, `duplicateAdded` calls `monitor.accept(note.id)` as soon as the new trim is added to the local draft. AIMonitorStore.accept then shares \"accepted\" to ai-monitor/decisions.json, so every device shows it as done. The draft only lives on this device, so if it's discarded (or the new car is reverted/deleted in Changes) the trim is lost and the suggestion never comes back.\n\nDo this in TWO STAGES and stop after each so I can test.\n\nSTAGE 1:\n1. When a duplicate is added to the draft, don't accept the suggestion yet. Keep it open and remember (on this device only, in AIMonitorStore's saved file) which new car id it created.\n2. Show a small \"In your draft\" label on that suggestion in the inbox and pop-up.\n\nSTAGE 2:\n1. After AdminStore.publish succeeds, accept (and share) every suggestion whose remembered new car id is now in the published cars.json.\n2. If that car is removed from the draft (revert, delete or discard), clear the remembered id so the suggestion is fully open again.\n\nMUST NOT CHANGE: how ordinary Accept and apply works, the decisions file format, or the duplicate checks in buildDuplicate.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
     }
   ]
 }
