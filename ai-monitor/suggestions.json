@@ -1,14 +1,16 @@
 {
   "schemaVersion": 1,
-  "lastRun": "2026-11-26T06:48:40Z",
+  "lastRun": "2026-12-02T06:55:55Z",
   "checked": {
-    "cardata": "2026-11-26T06:48:40Z",
+    "cardata": "2026-12-02T06:55:55Z",
     "secure": "2026-11-30T12:07:44Z"
   },
   "lastRunCars": [
+    "atto2c",
     "ev6",
-    "raval-v1-52",
-    "m3-26p"
+    "ev9",
+    "tavascan-24-v1",
+    "kia-ev2-61kwh-gt-line"
   ],
   "suggestions": [
     {
@@ -830,6 +832,80 @@
       "carId": null,
       "changes": null,
       "xcodePrompt": "Admin app only (EV Rivals Admin target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: In AIMonitorView, `duplicateAdded` calls `monitor.accept(note.id)` as soon as the new trim is added to the local draft. AIMonitorStore.accept then shares \"accepted\" to ai-monitor/decisions.json, so every device shows it as done. The draft only lives on this device, so if it's discarded (or the new car is reverted/deleted in Changes) the trim is lost and the suggestion never comes back.\n\nDo this in TWO STAGES and stop after each so I can test.\n\nSTAGE 1:\n1. When a duplicate is added to the draft, don't accept the suggestion yet. Keep it open and remember (on this device only, in AIMonitorStore's saved file) which new car id it created.\n2. Show a small \"In your draft\" label on that suggestion in the inbox and pop-up.\n\nSTAGE 2:\n1. After AdminStore.publish succeeds, accept (and share) every suggestion whose remembered new car id is now in the published cars.json.\n2. If that car is removed from the draft (revert, delete or discard), clear the remembered id so the suggestion is fully open again.\n\nMUST NOT CHANGE: how ordinary Accept and apply works, the decisions file format, or the duplicate checks in buildDuplicate.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
+    },
+    {
+      "id": "trim-kia-ev6-84kwh-gt-line-s-rwd",
+      "createdAt": "2026-12-02T06:55:55Z",
+      "title": "Kia EV6 84 kWh GT-Line S RWD: new trim",
+      "message": "A UK trim not in the list yet. #cardata",
+      "detail": "Kia's UK price list shows a top-spec GT-Line S version of the EV6 with rear-wheel drive that isn't in the app yet. Shoppers looking at the EV6 wouldn't see it. Accepting adds it as a copy of the EV6 Air RWD with its own price (£53,735), range (347 miles) and insurance group (37). Its weight is probably a little higher than the Air, but no exact figure was found, so check it. Small, safe change — check the photos and safety rating afterwards.",
+      "confidence": "high",
+      "sources": [
+        "https://www.kia.com/uk/new-cars/ev6/pricing/"
+      ],
+      "carId": "ev6",
+      "changes": null,
+      "duplicate": {
+        "fromCarId": "ev6",
+        "newId": "kia-ev6-84kwh-gt-line-s-rwd",
+        "overrides": [
+          {
+            "path": "version",
+            "to": "84 kWh GT-Line S RWD"
+          },
+          {
+            "path": "specs.price.value",
+            "to": 53735
+          },
+          {
+            "path": "specs.range.value",
+            "to": 347
+          },
+          {
+            "path": "specs.insuranceGroup.value",
+            "to": 37
+          }
+        ]
+      }
+    },
+    {
+      "id": "trim-kia-ev6-84kwh-gt-line-s-awd",
+      "createdAt": "2026-12-02T06:55:55Z",
+      "title": "Kia EV6 84 kWh GT-Line S AWD: new trim",
+      "message": "A UK trim not in the list yet. #cardata",
+      "detail": "Kia's UK price list shows a top-spec GT-Line S version of the EV6 with four-wheel drive (AWD) that isn't in the app yet. Shoppers looking at the EV6 wouldn't see it. Accepting adds it as a copy of the EV6 Air RWD with its own price (£57,235), range (324 miles), power (320 hp) and insurance group (40). Its torque, 0–62 mph time and weight will differ from the Air too, but they weren't confirmed, so check them. Small, safe change — check the photos and safety rating afterwards.",
+      "confidence": "high",
+      "sources": [
+        "https://www.kia.com/uk/new-cars/ev6/pricing/"
+      ],
+      "carId": "ev6",
+      "changes": null,
+      "duplicate": {
+        "fromCarId": "ev6",
+        "newId": "kia-ev6-84kwh-gt-line-s-awd",
+        "overrides": [
+          {
+            "path": "version",
+            "to": "84 kWh GT-Line S AWD"
+          },
+          {
+            "path": "specs.price.value",
+            "to": 57235
+          },
+          {
+            "path": "specs.range.value",
+            "to": 324
+          },
+          {
+            "path": "specs.power.value",
+            "to": 320
+          },
+          {
+            "path": "specs.insuranceGroup.value",
+            "to": 40
+          }
+        ]
+      }
     }
   ]
 }
