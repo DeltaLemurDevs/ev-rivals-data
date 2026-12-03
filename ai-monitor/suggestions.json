@@ -3,7 +3,7 @@
   "lastRun": "2026-12-02T06:55:55Z",
   "checked": {
     "cardata": "2026-12-02T06:55:55Z",
-    "secure": "2026-11-30T12:07:44Z"
+    "secure": "2026-12-03T07:58:01Z"
   },
   "lastRunCars": [
     "atto2c",
@@ -906,6 +906,53 @@
           }
         ]
       }
+    },
+    {
+      "id": "sec-gpt-theme-admin-overwrites-unreadable-config",
+      "createdAt": "2026-12-03T07:58:01Z",
+      "title": "[Medium risk] Changing a theme can overwrite a damaged or newer settings file",
+      "message": "Risk: Medium. Changing a theme can silently erase settings that the Admin app could not read. #security",
+      "detail": "The Admin app treats a damaged theme settings file as if it contained only the default theme. It can then save over that file when you switch a theme on or off. This could remove settings that were previously enabled or added by a newer app. The fix blocks saving until the existing file can be read safely. Small, safe change.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/20d4a3083f0c2b7b4b036140976752acf5b8cf3e/EV%20Rivals%20Admin/AppearancePage.swift#L122-L159",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/20d4a3083f0c2b7b4b036140976752acf5b8cf3e/EV%20Rivals/Model/AppTheme.swift#L50-L55"
+      ],
+      "carId": null,
+      "changes": null,
+      "xcodePrompt": "Both the EV Rivals and EV Rivals Admin targets. Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: ThemesSection.load in AppearancePage substitutes a default ThemesFile on decode failure while retaining the remote SHA; ThemesFile's lenient decoder also silently drops malformed enabled values and accepts newer schema versions. save then encodes a replacement version 1 file.\n\nWHAT TO DO:\n1. Add a separate strict theme-file reader for Admin writes that requires a supported schema and a valid array of strings; preserve unknown string IDs.\n2. Distinguish a genuinely missing file from an unreadable or unsupported existing file. Disable switches and show an actionable error for the latter; do not write over it.\n3. Keep the SHA conflict check and add Swift Testing tests in EV RivalsTests for malformed JSON, wrong enabled type, newer schema, unknown string IDs and valid settings.\n\nMUST NOT CHANGE: the main app's forgiving theme reader, default Strada availability, theme artwork, or unrelated GitHub writes.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
+    },
+    {
+      "id": "sec-gpt-decision-sync-same-second-conflict",
+      "createdAt": "2026-12-03T07:58:01Z",
+      "title": "[Medium risk] Quickly changing an AI decision can leave devices disagreeing",
+      "message": "Risk: Medium. Two decisions made in the same second can leave the Admin app showing different statuses on different devices. #security",
+      "detail": "The Admin app records decision times only to the nearest whole second. If you accept a suggestion and immediately reopen it, both actions can have the same recorded time. The second action may never reach your other devices because it is not considered newer. The fix gives each decision a reliable ordering and makes devices agree even when times match. Medium-sized change, so check it on two devices before relying on it.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/20d4a3083f0c2b7b4b036140976752acf5b8cf3e/EV%20Rivals%20Admin/AIMonitor.swift#L562-L568",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/20d4a3083f0c2b7b4b036140976752acf5b8cf3e/EV%20Rivals%20Admin/AIMonitor.swift#L603-L633",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/20d4a3083f0c2b7b4b036140976752acf5b8cf3e/EV%20Rivals%20Admin/AIMonitor.swift#L307-L317"
+      ],
+      "carId": null,
+      "changes": null,
+      "xcodePrompt": "Admin app only (EV Rivals Admin target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: AIMonitorStore.share rounds decision times down to whole seconds, while syncOnce uses strict greater-than comparisons for both merging remote decisions and uploading local ones. Two actions within one second can therefore have equal timestamps and never converge.\n\nWHAT TO DO:\n1. Do this in TWO STAGES and stop after each so I can test. First, preserve fractional-second timestamps when encoding and decoding decisions, accept old whole-second timestamps, and make successive local decisions strictly increasing for the same ID.\n2. Second, use a deterministic tie-break rule for genuinely equal timestamps across devices, applied consistently in both merge directions; ensure an explicit local action can supersede a known remote decision.\n3. Test rapid accept then reopen, equal timestamps on two devices, old decision files, and SHA-conflict retries. If Admin types are not accessible in EV RivalsTests, isolate the ordering helper for Swift Testing.\n\nMUST NOT CHANGE: suggestion IDs, existing decision history, snoozing behavior, or cars.json.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
+    },
+    {
+      "id": "sec-gpt-weighted-quantile-duplicate-trim-bias",
+      "createdAt": "2026-12-03T07:58:01Z",
+      "title": "[Medium risk] Adding an identical trim can change unrelated cars' scores",
+      "message": "Risk: Medium. Adding a trim with identical figures can change the scores of other cars despite the one-model weighting rule. #security",
+      "detail": "The main app tries to give each car model equal influence over its scoring scale. However, splitting one model into several identical trims can still move the middle figure used to calculate scores. Users may see rankings change even though no new performance information was added. The fix uses a consistent weighted calculation that does not change when identical entries split the same model's influence. Medium-sized change because scoring is central to the app.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/20d4a3083f0c2b7b4b036140976752acf5b8cf3e/EV%20Rivals/Model/Scoring.swift#L78-L101",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/20d4a3083f0c2b7b4b036140976752acf5b8cf3e/EV%20Rivals/Model/Scoring.swift#L118-L135",
+        "https://github.com/DeltaLemurDevs/EV-Rivals/blob/20d4a3083f0c2b7b4b036140976752acf5b8cf3e/EV%20Rivals/Model/AppModel.swift#L268-L270"
+      ],
+      "carId": null,
+      "changes": null,
+      "xcodePrompt": "Main app only (EV Rivals target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: Scales.weightedQuantile places each item at cumulative preceding weight divided by total weight minus the final item's weight. With values 10 and 20 of weight 1 each, the median is 15; splitting the first into two identical values of weight 0.5 gives positions 0, 0.5, 1 and a median of 10, although model weight is unchanged.\n\nWHAT TO DO:\n1. Do this in TWO STAGES and stop after each so I can test. First add Swift Testing regression tests in EV RivalsTests demonstrating the duplicate-identical-trim case and equal model weighting.\n2. Then choose and document a weighted quantile convention invariant to splitting identical weighted observations, for example by coalescing equal values before interpolation; check median and quartiles, ordering and equal-weight behavior against the intended scoring rules.\n3. Check score and leaderboard changes on a representative catalog and explain any intentional differences before adopting the revised method.\n\nMUST NOT CHANGE: the group weights, class scoring rules, historic-price exclusion, or Admin app.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
     }
   ]
 }
