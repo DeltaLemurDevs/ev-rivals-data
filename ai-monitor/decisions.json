@@ -15,6 +15,11 @@
       "by" : "Mac",
       "status" : "accepted"
     },
+    "sec-gpt-decision-sync-same-second-conflict" : {
+      "at" : "2026-12-04T22:55:47Z",
+      "by" : "iPad",
+      "status" : "accepted"
+    },
     "sec-main-app-missing-privacy-manifest" : {
       "at" : "2026-11-26T23:19:38Z",
       "by" : "Mac",
