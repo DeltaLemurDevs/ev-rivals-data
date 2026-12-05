@@ -20,6 +20,11 @@
       "by" : "iPad",
       "status" : "accepted"
     },
+    "sec-ipad-editor-edits-lost-on-store-change" : {
+      "at" : "2026-12-05T22:46:00Z",
+      "by" : "iPad",
+      "status" : "accepted"
+    },
     "sec-main-app-lenient-decode-drops-most-cars" : {
       "at" : "2026-12-05T22:33:02Z",
       "by" : "Mac",
