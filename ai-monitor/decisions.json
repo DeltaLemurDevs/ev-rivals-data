@@ -20,6 +20,11 @@
       "by" : "iPad",
       "status" : "accepted"
     },
+    "sec-main-app-lenient-decode-drops-most-cars" : {
+      "at" : "2026-12-05T22:33:02Z",
+      "by" : "Mac",
+      "status" : "accepted"
+    },
     "sec-main-app-missing-privacy-manifest" : {
       "at" : "2026-11-26T23:19:38Z",
       "by" : "Mac",
