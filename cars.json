@@ -3187,8 +3187,10 @@
         },
         "torque": {
           "value": 300,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-06"
+          }
         },
         "zero62": {
           "value": 7.6,
