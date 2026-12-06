@@ -3235,6 +3235,13 @@
             "on": "2026-11-18"
           }
         }
+      },
+      "image": {
+        "file": "images/megane-e-tech-26-techno-20261206230141.jpg",
+        "fileDark": "images/megane-e-tech-26-techno-20261206230141-dark.jpg",
+        "focus": 0.5,
+        "focusWide": 1,
+        "licence": "ai-illustration"
       }
     },
     {
