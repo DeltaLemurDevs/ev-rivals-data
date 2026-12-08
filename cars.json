@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "app": "EV Rivals",
   "market": "UK",
   "currency": "GBP",
@@ -705,12 +705,6 @@
           "status": "confirmed",
           "confirmation": null
         }
-      },
-      "image": {
-        "file": "images/zsev-20261117144640.jpg",
-        "focus": 0.5,
-        "focusWide": 0.5,
-        "licence": "ai-illustration"
       },
       "sources": [
         "https://www.autotrader.co.uk/cars/used/mg/suv/electric/mg-zs"
