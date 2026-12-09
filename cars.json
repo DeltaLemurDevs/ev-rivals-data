@@ -2267,7 +2267,7 @@
         "status": "confirmed"
       },
       "priceBasis": "current",
-      "checked": "2026-11-01",
+      "checked": "2026-12-09",
       "specs": {
         "price": {
           "value": 49990,
@@ -2325,9 +2325,13 @@
           "confirmation": null
         },
         "insuranceGroup": {
-          "value": 41,
-          "status": "unconfirmed",
-          "confirmation": null
+          "value": 40,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-09",
+            "source": "autoexpress.co.uk",
+            "by": "AI Monitor"
+          }
         },
         "length": {
           "value": 4720,
