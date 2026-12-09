@@ -15,6 +15,11 @@
       "by" : "iPhone",
       "status" : "accepted"
     },
+    "fix-m3-26pawd-insurancegroup" : {
+      "at" : "2026-12-09T12:24:48Z",
+      "by" : "iPhone",
+      "status" : "accepted"
+    },
     "sec-ai-accept-no-path-allowlist" : {
       "at" : "2026-11-26T22:19:19Z",
       "by" : "Mac",
