@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "app": "EV Rivals",
   "market": "UK",
   "currency": "GBP",
@@ -895,13 +895,15 @@
         "note": "The page shows one set of percentages and does not say whether they are for the standard or the safety-pack rating."
       },
       "priceBasis": "current",
-      "checked": "2026-11-01",
+      "checked": "2026-12-09",
       "specs": {
         "price": {
-          "value": 34555,
+          "value": 36055,
           "status": "confirmed",
           "confirmation": {
-            "on": "2026-11-12"
+            "on": "2026-12-09",
+            "source": "kia.com",
+            "by": "AI Monitor"
           }
         },
         "range": {
