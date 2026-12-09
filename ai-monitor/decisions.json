@@ -20,6 +20,11 @@
       "by" : "iPhone",
       "status" : "accepted"
     },
+    "fix-raval-v1-52-price" : {
+      "at" : "2026-12-09T18:27:37Z",
+      "by" : "iPhone",
+      "status" : "accepted"
+    },
     "sec-ai-accept-no-path-allowlist" : {
       "at" : "2026-11-26T22:19:19Z",
       "by" : "Mac",
