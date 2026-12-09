@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "lastRun": "2026-12-02T06:55:55Z",
+  "lastRun": "2026-12-09T06:50:39Z",
   "checked": {
-    "cardata": "2026-12-02T06:55:55Z",
+    "cardata": "2026-12-09T06:50:39Z",
     "secure": "2026-12-07T12:05:59Z"
   },
   "lastRunCars": [
-    "atto2c",
-    "ev6",
-    "ev9",
-    "tavascan-24-v1",
-    "kia-ev2-61kwh-gt-line"
+    "m3-26pawd",
+    "kia-ev2-61kwh-gt-line",
+    "ev3",
+    "kia-ev2-61kwh-gt-line-s",
+    "ev6"
   ],
   "suggestions": [
     {
@@ -953,6 +953,222 @@
       "carId": null,
       "changes": null,
       "xcodePrompt": "Main app only (EV Rivals target). Don't change any other features. I'm a beginner: explain what you changed in plain English. Don't use SwiftUI previews and don't run the app — build with BuildProject and fix any errors.\n\nPROBLEM: Scales.weightedQuantile places each item at cumulative preceding weight divided by total weight minus the final item's weight. With values 10 and 20 of weight 1 each, the median is 15; splitting the first into two identical values of weight 0.5 gives positions 0, 0.5, 1 and a median of 10, although model weight is unchanged.\n\nWHAT TO DO:\n1. Do this in TWO STAGES and stop after each so I can test. First add Swift Testing regression tests in EV RivalsTests demonstrating the duplicate-identical-trim case and equal model weighting.\n2. Then choose and document a weighted quantile convention invariant to splitting identical weighted observations, for example by coalescing equal values before interpolation; check median and quartiles, ordering and equal-weight behavior against the intended scoring rules.\n3. Check score and leaderboard changes on a representative catalog and explain any intentional differences before adopting the revised method.\n\nMUST NOT CHANGE: the group weights, class scoring rules, historic-price exclusion, or Admin app.\n\nFinish with: the files you changed, and click-by-click steps for how I can check it works."
+    },
+    {
+      "id": "fix-ev3-price",
+      "createdAt": "2026-12-09T06:50:39Z",
+      "title": "Kia EV3 Long Range 81.4 kWh Air: price",
+      "message": "The app shows the Kia EV3 Long Range Air at £34,555, but its full UK price is £36,055. #cardata",
+      "detail": "Kia's UK price list shows this version at £36,055 on the road. The £34,555 in the app is the price after the government's Electric Car Grant (a £1,500 discount on some electric cars), while the other Kia cars in the app use the full price. Shoppers comparing cars would see this one look cheaper than it really is next to its rivals. Accepting changes just this one price to the full price. Small, safe change.",
+      "confidence": "high",
+      "sources": [
+        "https://www.kia.com/uk/new-cars/ev3/pricing/"
+      ],
+      "carId": "ev3",
+      "changes": [
+        {
+          "path": "specs.price.value",
+          "from": 34555,
+          "to": 36055
+        }
+      ]
+    },
+    {
+      "id": "fix-m3-26pawd-insurancegroup",
+      "createdAt": "2026-12-09T06:50:39Z",
+      "title": "Tesla Model 3 Premium AWD: insurance group",
+      "message": "The Tesla Model 3 Premium AWD insurance group looks like 40, not 41. #cardata",
+      "detail": "Auto Express lists the Model 3 Premium Long Range AWD in insurance group 40 (they show it as 40D; the letter is not needed in the app). The app shows group 41, which is marked as not yet confirmed. Shoppers would see a slightly worse insurance group than the car really has. Accepting changes just this one number. Small, safe change. Only one source was found, so you may want to check another site first.",
+      "confidence": "medium",
+      "sources": [
+        "https://www.autoexpress.co.uk/tesla/model-3/prices-specs/109608/premium-long-range-awd-85kwh-4dr-auto"
+      ],
+      "carId": "m3-26pawd",
+      "changes": [
+        {
+          "path": "specs.insuranceGroup.value",
+          "from": 41,
+          "to": 40
+        }
+      ]
+    },
+    {
+      "id": "trim-kia-ev3-standard-range-58kwh-air",
+      "createdAt": "2026-12-09T06:50:39Z",
+      "title": "Kia EV3 Standard Range 58.3 kWh Air: new trim",
+      "message": "A UK trim not in the list yet. #cardata",
+      "detail": "Kia sells a cheaper EV3 Air with a smaller 58.3 kWh battery in the UK that isn't in the app yet. Shoppers looking at the EV3 wouldn't see the cheapest version. Accepting adds it as a copy of the EV3 Long Range Air with its own price, battery size, range and insurance group. Small, safe change. Its weight is probably lower and its charging speed may differ, but Kia's price list doesn't show those, so check them afterwards along with the photos and safety rating.",
+      "confidence": "high",
+      "sources": [
+        "https://www.kia.com/uk/new-cars/ev3/pricing/"
+      ],
+      "carId": "ev3",
+      "changes": null,
+      "duplicate": {
+        "fromCarId": "ev3",
+        "newId": "kia-ev3-standard-range-58kwh-air",
+        "overrides": [
+          {
+            "path": "version",
+            "to": "Standard Range 58.3 kWh Air"
+          },
+          {
+            "path": "specs.price.value",
+            "to": 33055
+          },
+          {
+            "path": "specs.battery.value",
+            "to": 58.3
+          },
+          {
+            "path": "specs.range.value",
+            "to": 270
+          },
+          {
+            "path": "specs.insuranceGroup.value",
+            "to": 33
+          }
+        ]
+      }
+    },
+    {
+      "id": "trim-kia-ev3-long-range-81kwh-gt-line",
+      "createdAt": "2026-12-09T06:50:39Z",
+      "title": "Kia EV3 Long Range 81.4 kWh GT-Line: new trim",
+      "message": "A UK trim not in the list yet. #cardata",
+      "detail": "Kia sells a GT-Line version of the EV3 Long Range in the UK that isn't in the app yet. Shoppers looking at the EV3 wouldn't see it. Accepting adds it as a copy of the EV3 Long Range Air with its own price, range and insurance group. Small, safe change. Its weight may be a little higher, but Kia's price list doesn't show it, so check that afterwards along with the photos and safety rating.",
+      "confidence": "high",
+      "sources": [
+        "https://www.kia.com/uk/new-cars/ev3/pricing/"
+      ],
+      "carId": "ev3",
+      "changes": null,
+      "duplicate": {
+        "fromCarId": "ev3",
+        "newId": "kia-ev3-long-range-81kwh-gt-line",
+        "overrides": [
+          {
+            "path": "version",
+            "to": "Long Range 81.4 kWh GT-Line"
+          },
+          {
+            "path": "specs.price.value",
+            "to": 39455
+          },
+          {
+            "path": "specs.range.value",
+            "to": 367
+          },
+          {
+            "path": "specs.insuranceGroup.value",
+            "to": 37
+          }
+        ]
+      }
+    },
+    {
+      "id": "trim-kia-ev3-long-range-81kwh-gt-line-s",
+      "createdAt": "2026-12-09T06:50:39Z",
+      "title": "Kia EV3 Long Range 81.4 kWh GT-Line S: new trim",
+      "message": "A UK trim not in the list yet. #cardata",
+      "detail": "Kia sells a top GT-Line S version of the EV3 Long Range in the UK that isn't in the app yet. Shoppers looking at the EV3 wouldn't see it. Accepting adds it as a copy of the EV3 Long Range Air with its own price, range and insurance group (this is the version without the optional heat pump, which costs £900 more). Small, safe change. Its weight may be a little higher, but Kia's price list doesn't show it, so check that afterwards along with the photos and safety rating.",
+      "confidence": "high",
+      "sources": [
+        "https://www.kia.com/uk/new-cars/ev3/pricing/"
+      ],
+      "carId": "ev3",
+      "changes": null,
+      "duplicate": {
+        "fromCarId": "ev3",
+        "newId": "kia-ev3-long-range-81kwh-gt-line-s",
+        "overrides": [
+          {
+            "path": "version",
+            "to": "Long Range 81.4 kWh GT-Line S"
+          },
+          {
+            "path": "specs.price.value",
+            "to": 43055
+          },
+          {
+            "path": "specs.range.value",
+            "to": 362
+          },
+          {
+            "path": "specs.insuranceGroup.value",
+            "to": 37
+          }
+        ]
+      }
+    },
+    {
+      "id": "trim-kia-ev3-gt-81kwh-awd",
+      "createdAt": "2026-12-09T06:50:39Z",
+      "title": "Kia EV3 GT 81.4 kWh AWD: new trim",
+      "message": "A UK trim not in the list yet. #cardata",
+      "detail": "Kia started taking UK orders for a fast EV3 GT with four-wheel drive in October 2026, and it isn't in the app yet. Shoppers looking at the EV3 wouldn't see the sporty version. Accepting adds it as a copy of the EV3 Long Range Air with its own price, range, insurance group, power, pulling power (torque), acceleration, weight, charging speed and boot size. The model year is set to 2026, the year it went on sale, because no source gives an official model year. Bigger than usual, but still safe: check the photos, safety rating and boot size afterwards.",
+      "confidence": "high",
+      "sources": [
+        "https://www.kia.com/uk/new-cars/ev3/pricing/",
+        "https://www.carbuyer.co.uk/kia/ev3/prices-specs/110856/215kw-gt-81.4kwh-awd-5dr-auto",
+        "https://www.autoexpress.co.uk/kia/ev3/365958/new-kia-ev3-gt-sale-now-offering-288bhp-ps49k"
+      ],
+      "carId": "ev3",
+      "changes": null,
+      "duplicate": {
+        "fromCarId": "ev3",
+        "newId": "kia-ev3-gt-81kwh-awd",
+        "overrides": [
+          {
+            "path": "version",
+            "to": "GT 81.4 kWh AWD"
+          },
+          {
+            "path": "modelYear",
+            "to": 2026
+          },
+          {
+            "path": "onSale.from",
+            "to": 2026
+          },
+          {
+            "path": "specs.price.value",
+            "to": 48695
+          },
+          {
+            "path": "specs.range.value",
+            "to": 334
+          },
+          {
+            "path": "specs.insuranceGroup.value",
+            "to": 41
+          },
+          {
+            "path": "specs.power.value",
+            "to": 288
+          },
+          {
+            "path": "specs.torque.value",
+            "to": 468
+          },
+          {
+            "path": "specs.zero62.value",
+            "to": 5.7
+          },
+          {
+            "path": "specs.weight.value",
+            "to": 2010
+          },
+          {
+            "path": "specs.dc.value",
+            "to": 127
+          },
+          {
+            "path": "specs.boot.value",
+            "to": 413
+          }
+        ]
+      }
     }
   ]
 }
