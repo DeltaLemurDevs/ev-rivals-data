@@ -714,13 +714,6 @@
         "appleCarPlay": true,
         "androidAuto": true,
         "adaptiveCruiseControl": true
-      },
-      "image": {
-        "file": "images/zsev-20261208144925.jpg",
-        "fileDark": "images/zsev-20261208144925-dark.jpg",
-        "focus": 0.5,
-        "focusWide": 0.5,
-        "licence": "ai-illustration"
       }
     },
     {
