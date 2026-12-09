@@ -2725,7 +2725,7 @@
       },
       "status": "current",
       "priceBasis": "current",
-      "checked": "2026-11-12",
+      "checked": "2026-12-09",
       "classification": {
         "segment": "B",
         "bodyType": "hatchback",
@@ -2757,10 +2757,12 @@
       },
       "specs": {
         "price": {
-          "value": 28495,
+          "value": 29995,
           "status": "confirmed",
           "confirmation": {
-            "on": "2026-11-12"
+            "on": "2026-12-09",
+            "source": "autocar.co.uk",
+            "by": "AI Monitor"
           }
         },
         "range": {
