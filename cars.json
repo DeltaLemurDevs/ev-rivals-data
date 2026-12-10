@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "app": "EV Rivals",
   "market": "UK",
   "currency": "GBP",
@@ -3256,13 +3256,6 @@
       "image": {
         "file": "images/megane-e-tech-26-techno-20261206230141.jpg",
         "fileDark": "images/megane-e-tech-26-techno-20261206230141-dark.jpg",
-        "focus": 0.5,
-        "focusWide": 1,
-        "licence": "ai-illustration"
-      },
-      "imageRear": {
-        "file": "images/megane-e-tech-26-techno-20261206230313-rear.jpg",
-        "fileDark": "images/megane-e-tech-26-techno-20261206230313-rear-dark.jpg",
         "focus": 0.5,
         "focusWide": 1,
         "licence": "ai-illustration"
