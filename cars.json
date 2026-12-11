@@ -2704,6 +2704,13 @@
         "focus": 0.5,
         "focusWide": 0.5,
         "licence": "ai-illustration"
+      },
+      "imageRear": {
+        "file": "images/5-25-52kwh-iconic-20261211164207-rear.jpg",
+        "fileDark": "images/5-25-52kwh-iconic-20261211164207-rear-dark.jpg",
+        "focus": 0.5,
+        "focusWide": 0.5,
+        "licence": "ai-illustration"
       }
     },
     {
