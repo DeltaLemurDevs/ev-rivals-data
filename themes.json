@@ -1,0 +1,14 @@
+{
+  "enabled" : [
+    "strada"
+  ],
+  "schemaVersion" : 1,
+  "torqueAccents" : {
+    "blue" : "#7BAFD4",
+    "orange" : "#FF8000",
+    "pink" : "#F4B8C7",
+    "red" : "#D40000",
+    "yellow" : "#E6B23D"
+  },
+  "updated" : "2026-12-11"
+}
