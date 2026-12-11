@@ -4,11 +4,11 @@
   ],
   "schemaVersion" : 1,
   "torqueAccents" : {
-    "blue" : "#7BAFD4",
-    "orange" : "#FF8000",
-    "pink" : "#F4B8C7",
-    "red" : "#B31316",
-    "yellow" : "#FBC12F"
+    "blue" : "#C5283D",
+    "orange" : "#E9724C",
+    "pink" : "#481D24",
+    "red" : "#FFC857",
+    "yellow" : "#255F85"
   },
   "updated" : "2026-12-11"
 }
