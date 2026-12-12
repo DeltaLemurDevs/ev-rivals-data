@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "app": "EV Rivals",
   "market": "UK",
   "currency": "GBP",
@@ -1074,6 +1074,13 @@
           "value": 4695,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1880,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       },
       "image": {
@@ -1189,6 +1196,13 @@
           "value": 5010,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1980,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       },
       "image": {
@@ -1299,6 +1313,13 @@
           "value": 4694,
           "status": "unconfirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -1402,6 +1423,13 @@
           "value": 4694,
           "status": "unconfirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -1505,6 +1533,13 @@
           "value": 4694,
           "status": "unconfirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -1608,6 +1643,13 @@
           "value": 4694,
           "status": "unconfirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -1710,6 +1752,13 @@
           "value": 4720,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -1812,6 +1861,13 @@
           "value": 4720,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       },
       "image": {
@@ -1921,6 +1977,13 @@
           "value": 4720,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -2022,6 +2085,13 @@
           "value": 4720,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -2124,6 +2194,13 @@
           "value": 4720,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -2225,6 +2302,13 @@
           "value": 4720,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -2330,6 +2414,13 @@
           "value": 4720,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -2431,6 +2522,13 @@
           "value": 4720,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -2978,6 +3076,13 @@
           "status": "confirmed",
           "confirmation": {
             "on": "2026-11-12"
+          }
+        },
+        "width": {
+          "value": 1861,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
           }
         }
       },
@@ -3836,6 +3941,13 @@
           "status": "confirmed",
           "confirmation": {
             "on": "2026-11-28"
+          }
+        },
+        "width": {
+          "value": 1980,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
           }
         }
       },
