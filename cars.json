@@ -2850,6 +2850,13 @@
           "confirmation": {
             "on": "2026-11-09"
           }
+        },
+        "width": {
+          "value": 1774,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       },
       "image": {
