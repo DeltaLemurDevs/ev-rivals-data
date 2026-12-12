@@ -3,12 +3,14 @@
 This repository holds the car list for **EV Rivals**.
 
 - `cars.json` — every built-in car and its figures.
-- `scoring.json` — the scoring rules as data, so every app scores the same way.
-- `scoring-tests.json` — expected results for checking an app's scoring.
-- `SCORING.md` — the scoring rules in plain English.
+- `scoring-weights.json` — how much each group (Eco, Practicality, Performance) and each stat counts towards the
+  scores. Set in the admin app's Scoring page. If it's missing, the app uses its built-in weights.
+- `themes.json` — which app themes people can choose, and Torque's accent colours. Set in the admin app's
+  Appearance page.
+- `SCORING.md` — how scores are worked out, in plain English.
 
-The user app only **reads** these files. The admin app (Nick only) is the only thing that **writes** `cars.json`.
-Users' own choices (owned cars, priorities, appearance) are **never** stored here. They stay on each user's device.
+The user app only **reads** these files. The admin app (Nick only) is the only thing that **writes** them.
+Users' own choices (owned cars, favourites, theme, appearance) are **never** stored here. They stay on each user's device.
 
 ## Top of `cars.json`
 
