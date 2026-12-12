@@ -1,0 +1,16 @@
+{
+  "groups" : {
+    "eco" : 30,
+    "perf" : 30,
+    "practicality" : 40
+  },
+  "schemaVersion" : 1,
+  "stats" : {
+    "eco" : {
+      "eff" : 40,
+      "insuranceGroup" : 20,
+      "price" : 40
+    }
+  },
+  "updated" : "2026-12-12"
+}
