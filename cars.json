@@ -249,6 +249,13 @@
           "value": 4200,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1782,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       },
       "extras": {
@@ -2993,6 +3000,13 @@
           "confirmation": {
             "on": "2026-11-12"
           }
+        },
+        "width": {
+          "value": 1784,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       },
       "image": {
@@ -3411,6 +3425,13 @@
           "status": "confirmed",
           "confirmation": {
             "on": "2026-11-18"
+          }
+        },
+        "width": {
+          "value": 1782,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
           }
         }
       },
