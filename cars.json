@@ -363,6 +363,13 @@
           "value": 4310,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1830,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       },
       "extras": {
@@ -478,6 +485,13 @@
           "value": 4310,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1830,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       },
       "image": {
@@ -592,6 +606,13 @@
           "value": 4287,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1836,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       }
     },
@@ -958,6 +979,13 @@
           "value": 4300,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       },
       "image": {
@@ -2654,6 +2682,13 @@
           "value": 4595,
           "status": "confirmed",
           "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
         }
       },
       "extras": {
