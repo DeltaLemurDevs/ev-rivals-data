@@ -10,7 +10,20 @@
       "eff" : 40,
       "insuranceGroup" : 20,
       "price" : 40
+    },
+    "perf" : {
+      "power" : 20,
+      "top" : 10,
+      "torque" : 35,
+      "zero62" : 35
+    },
+    "practicality" : {
+      "bootSpace" : 15,
+      "dc" : 10,
+      "extras" : 25,
+      "ncap" : 20,
+      "range" : 30
     }
   },
-  "updated" : "2026-12-12"
+  "updated" : "2026-12-13"
 }
