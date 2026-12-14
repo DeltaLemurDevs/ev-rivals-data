@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "app": "EV Rivals",
   "market": "UK",
   "currency": "GBP",
@@ -3447,6 +3447,13 @@
           "confirmation": {
             "on": "2026-12-12"
           }
+        },
+        "ac": {
+          "value": 11,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-14"
+          }
         }
       },
       "image": {
@@ -4059,6 +4066,143 @@
       "image": {
         "file": "images/ev9-20261123175145.jpg",
         "fileDark": "images/ev9-20261123175145-dark.jpg",
+        "focus": 0.5,
+        "focusWide": 0.5,
+        "licence": "ai-illustration"
+      }
+    },
+    {
+      "id": "cupra-raval-v2-52kwh",
+      "make": "Cupra",
+      "model": "Raval",
+      "version": "V2",
+      "modelYear": 2026,
+      "onSale": {
+        "from": 2026,
+        "to": null
+      },
+      "status": "current",
+      "priceBasis": "current",
+      "checked": "2026-12-12",
+      "sources": [
+        "https://www.kia.com/uk"
+      ],
+      "classification": {
+        "segment": "B",
+        "bodyType": "hatchback",
+        "status": "confirmed"
+      },
+      "ncap": {
+        "rated": true,
+        "protocol": 2026,
+        "stars": 4,
+        "scores": {
+          "safeDriving": 58,
+          "crashAvoidance": 66,
+          "crashProtection": 91,
+          "postCrash": 95
+        },
+        "pack": {
+          "stars": 5,
+          "scores": {
+            "safeDriving": 72,
+            "crashAvoidance": 77,
+            "crashProtection": 91,
+            "postCrash": 95
+          }
+        },
+        "published": "2026-09-02",
+        "source": "https://www.euroncap.com/assessments/cupra/raval/1242/",
+        "checked": "2026-11-18",
+        "status": "confirmed"
+      },
+      "specs": {
+        "price": {
+          "value": 32580,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-12"
+          }
+        },
+        "range": {
+          "value": 275,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "battery": {
+          "value": 52,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "dc": {
+          "value": 105,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "power": {
+          "value": 208,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "torque": {
+          "value": 290,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "zero62": {
+          "value": 7.1,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "top": {
+          "value": 99,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "boot": {
+          "value": 441,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "bootMax": {
+          "value": null,
+          "status": "unknown",
+          "confirmation": null
+        },
+        "weight": {
+          "value": 1540,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "insuranceGroup": {
+          "value": 20,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "length": {
+          "value": 4046,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "width": {
+          "value": 1784,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "ac": {
+          "value": null,
+          "status": "unknown",
+          "confirmation": null
+        },
+        "tax": {
+          "value": null,
+          "status": "unknown",
+          "confirmation": null
+        }
+      },
+      "image": {
+        "file": "images/raval-v1-52-20261119223040.jpg",
+        "fileDark": "images/raval-v1-52-20261119223040-dark.jpg",
         "focus": 0.5,
         "focusWide": 0.5,
         "licence": "ai-illustration"
