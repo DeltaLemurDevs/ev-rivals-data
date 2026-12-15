@@ -291,7 +291,7 @@
       "id": "atto2b",
       "make": "BYD",
       "model": "Atto 2",
-      "version": "Boost 51.1 kWh",
+      "version": "Boost",
       "modelYear": 2025,
       "onSale": {
         "from": 2025,
@@ -419,7 +419,7 @@
       "id": "atto2c",
       "make": "BYD",
       "model": "Atto 2",
-      "version": "Comfort 64.8 kWh",
+      "version": "Comfort",
       "modelYear": 2025,
       "onSale": {
         "from": 2025,
