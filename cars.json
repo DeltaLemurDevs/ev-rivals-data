@@ -410,7 +410,10 @@
         "focus": 0.5,
         "focusWide": 0.5,
         "licence": "ai-illustration"
-      }
+      },
+      "sources": [
+        "https://www.byd.com/uk"
+      ]
     },
     {
       "id": "atto2c",
@@ -535,7 +538,10 @@
         "focus": 0.5,
         "focusWide": 0.5,
         "licence": "ai-illustration"
-      }
+      },
+      "sources": [
+        "https://www.byd.com/uk"
+      ]
     },
     {
       "id": "mg4",
