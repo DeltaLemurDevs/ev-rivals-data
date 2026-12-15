@@ -4339,7 +4339,7 @@
           "confirmation": null
         },
         "dc": {
-          "value": 350,
+          "value": 258,
           "status": "unconfirmed",
           "confirmation": null
         },
@@ -4349,17 +4349,17 @@
           "confirmation": null
         },
         "torque": {
-          "value": 350,
+          "value": 605,
           "status": "unconfirmed",
           "confirmation": null
         },
         "zero62": {
-          "value": 7.7,
+          "value": 5.3,
           "status": "unconfirmed",
           "confirmation": null
         },
         "top": {
-          "value": 115,
+          "value": 116,
           "status": "unconfirmed",
           "confirmation": null
         },
