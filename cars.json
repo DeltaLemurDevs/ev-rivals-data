@@ -528,6 +528,13 @@
         "focus": 0.5,
         "focusWide": 0.5,
         "licence": "ai-illustration"
+      },
+      "imageRear": {
+        "file": "images/atto2b-20261215222433-rear.jpg",
+        "fileDark": "images/atto2b-20261215222433-rear-dark.jpg",
+        "focus": 0.5,
+        "focusWide": 0.5,
+        "licence": "ai-illustration"
       }
     },
     {
