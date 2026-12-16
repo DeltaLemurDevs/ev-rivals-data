@@ -278,6 +278,13 @@
         "source": "https://www.euroncap.com/en/results/renault/megane+e-tech/45241",
         "checked": "2026-11-18",
         "status": "confirmed"
+      },
+      "image": {
+        "file": "images/megane-20261216183805.jpg",
+        "fileDark": "images/megane-20261216183805-dark.jpg",
+        "focus": 0.5,
+        "focusWide": 0.5,
+        "licence": "ai-illustration"
       }
     },
     {
