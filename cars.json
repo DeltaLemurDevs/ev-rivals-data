@@ -4411,6 +4411,13 @@
           "status": "unconfirmed",
           "confirmation": null
         }
+      },
+      "image": {
+        "file": "images/kia-ev6-84kwh-gt-line-awd-20261216042834.jpg",
+        "fileDark": "images/kia-ev6-84kwh-gt-line-awd-20261216042834-dark.jpg",
+        "focus": 0.5020201802253723,
+        "focusWide": 0.5,
+        "licence": "ai-illustration"
       }
     },
     {
