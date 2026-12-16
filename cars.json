@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "app": "EV Rivals",
   "market": "UK",
   "currency": "GBP",
@@ -796,7 +796,7 @@
       "id": "ev2",
       "make": "Kia",
       "model": "EV2",
-      "version": "61 kWh Air",
+      "version": "Air",
       "modelYear": 2026,
       "onSale": {
         "from": 2026,
@@ -939,7 +939,7 @@
       "id": "ev3",
       "make": "Kia",
       "model": "EV3",
-      "version": "Long Range 81.4 kWh Air",
+      "version": "Long Range Air",
       "modelYear": 2024,
       "onSale": {
         "from": 2024,
@@ -1072,7 +1072,7 @@
       "id": "ev6",
       "make": "Kia",
       "model": "EV6",
-      "version": "84 kWh Air RWD",
+      "version": "Air RWD",
       "modelYear": 2025,
       "onSale": {
         "from": 2025,
@@ -1202,7 +1202,7 @@
       "id": "ev9",
       "make": "Kia",
       "model": "EV9",
-      "version": "99.8 kWh Air RWD, 7 seats",
+      "version": "Air RWD",
       "modelYear": 2023,
       "onSale": {
         "from": 2023,
@@ -3544,7 +3544,7 @@
       "id": "kia-ev2-61kwh-gt-line",
       "make": "Kia",
       "model": "EV2",
-      "version": "61 kWh GT-Line",
+      "version": "GT",
       "modelYear": 2026,
       "onSale": {
         "from": 2026,
@@ -3701,7 +3701,7 @@
       "id": "kia-ev2-61kwh-gt-line-s",
       "make": "Kia",
       "model": "EV2",
-      "version": "61 kWh GT-Line S",
+      "version": "GT S",
       "modelYear": 2026,
       "onSale": {
         "from": 2026,
@@ -3858,7 +3858,7 @@
       "id": "kia-ev2-42kwh-first-edition",
       "make": "Kia",
       "model": "EV2",
-      "version": "42 kWh First Edition",
+      "version": "First Edition",
       "modelYear": 2026,
       "onSale": {
         "from": 2026,
@@ -4015,7 +4015,7 @@
       "id": "kia-ev9-99kwh-gt-line-s-awd-7-seats",
       "make": "Kia",
       "model": "EV9",
-      "version": "99.8 kWh GT-Line S AWD, 7 seats",
+      "version": "GT S AWD",
       "modelYear": 2023,
       "onSale": {
         "from": 2023,
@@ -4309,7 +4309,7 @@
       "id": "kia-ev6-84kwh-gt-line-awd",
       "make": "Kia",
       "model": "EV6",
-      "version": "84 kWh GT-Line AWD",
+      "version": "GT AWD",
       "modelYear": 2025,
       "onSale": {
         "from": 2025,
@@ -4424,6 +4424,131 @@
         "fileDark": "images/ev6-20261121234809-dark.jpg",
         "focus": 0.5,
         "focusWide": 0.6916167736053467,
+        "licence": "ai-illustration"
+      }
+    },
+    {
+      "id": "kia-ev3-gt-81kwh-awd",
+      "make": "Kia",
+      "model": "EV3",
+      "version": "GT AWD",
+      "modelYear": 2026,
+      "onSale": {
+        "from": 2026,
+        "to": null
+      },
+      "status": "current",
+      "priceBasis": "current",
+      "checked": "2026-12-16",
+      "sources": [
+        "https://www.kia.com/uk"
+      ],
+      "classification": {
+        "segment": "C",
+        "bodyType": "suv",
+        "status": "confirmed"
+      },
+      "ncap": {
+        "rated": true,
+        "protocol": 2025,
+        "stars": 4,
+        "scores": {
+          "adult": 83,
+          "child": 84,
+          "vru": 77,
+          "assist": 67
+        },
+        "pack": {
+          "stars": 5
+        },
+        "published": "2025-05-21",
+        "source": "https://www.euroncap.com/assessments/kia/ev3/1111/",
+        "checked": "2026-11-18",
+        "status": "unconfirmed",
+        "note": "The page shows one set of percentages and does not say whether they are for the standard or the safety-pack rating."
+      },
+      "specs": {
+        "price": {
+          "value": 48695,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "range": {
+          "value": 334,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "battery": {
+          "value": 81.4,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "dc": {
+          "value": 127,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "power": {
+          "value": 288,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "torque": {
+          "value": 468,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "zero62": {
+          "value": 5.7,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "top": {
+          "value": 105,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "boot": {
+          "value": 413,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "bootMax": {
+          "value": 1251,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "weight": {
+          "value": 2010,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "insuranceGroup": {
+          "value": 41,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "length": {
+          "value": 4300,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "width": {
+          "value": 1850,
+          "status": "unconfirmed",
+          "confirmation": null
+        },
+        "ac": {
+          "value": 11,
+          "status": "unconfirmed",
+          "confirmation": null
+        }
+      },
+      "image": {
+        "file": "images/ev3-20261123175834.jpg",
+        "fileDark": "images/ev3-20261123175834-dark.jpg",
+        "focus": 0.5,
+        "focusWide": 0.5,
         "licence": "ai-illustration"
       }
     }
