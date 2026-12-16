@@ -1187,13 +1187,6 @@
           }
         }
       },
-      "image": {
-        "file": "images/ev6-20261121234809.jpg",
-        "fileDark": "images/ev6-20261121234809-dark.jpg",
-        "focus": 0.5,
-        "focusWide": 0.6916167736053467,
-        "licence": "ai-illustration"
-      },
       "sources": [
         "https://www.kia.com/uk"
       ]
@@ -4418,13 +4411,6 @@
           "status": "unconfirmed",
           "confirmation": null
         }
-      },
-      "image": {
-        "file": "images/ev6-20261121234809.jpg",
-        "fileDark": "images/ev6-20261121234809-dark.jpg",
-        "focus": 0.5,
-        "focusWide": 0.6916167736053467,
-        "licence": "ai-illustration"
       }
     },
     {
