@@ -285,6 +285,13 @@
         "focus": 0.5,
         "focusWide": 0.5,
         "licence": "ai-illustration"
+      },
+      "imageRear": {
+        "file": "images/megane-20261216183842-rear.jpg",
+        "fileDark": "images/megane-20261216183842-rear-dark.jpg",
+        "focus": 0.5,
+        "focusWide": 0.5,
+        "licence": "ai-illustration"
       }
     },
     {
