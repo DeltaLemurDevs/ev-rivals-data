@@ -1,9 +1,5 @@
 {
   "cars" : {
-    "ariya-26-63" : {
-      "favourites" : 1,
-      "owned" : 0
-    },
     "avenger-23-e-summit" : {
       "favourites" : 1,
       "owned" : 0
@@ -13,6 +9,10 @@
       "owned" : 0
     },
     "ev2" : {
+      "favourites" : 1,
+      "owned" : 0
+    },
+    "kia-ev3-gt-81kwh-awd" : {
       "favourites" : 1,
       "owned" : 0
     },
@@ -29,11 +29,11 @@
       "owned" : 0
     },
     "zsev" : {
-      "favourites" : 2,
+      "favourites" : 1,
       "owned" : 0
     }
   },
-  "counted" : "2026-12-17T20:16:53Z",
-  "live" : false,
+  "counted" : "2026-12-17T22:12:06Z",
+  "live" : true,
   "minimumToShow" : 1
 }
