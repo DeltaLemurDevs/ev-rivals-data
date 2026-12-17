@@ -1,0 +1,31 @@
+{
+  "cars" : {
+    "cupra-raval-v2-52kwh" : {
+      "favourites" : 1,
+      "owned" : 0
+    },
+    "kia-ev6-84kwh-gt-line-awd" : {
+      "favourites" : 1,
+      "owned" : 0
+    },
+    "kia-ev9-99kwh-gt-line-s-awd-7-seats" : {
+      "favourites" : 1,
+      "owned" : 0
+    },
+    "megane" : {
+      "favourites" : 1,
+      "owned" : 1
+    },
+    "megane-e-tech-26-techno" : {
+      "favourites" : 1,
+      "owned" : 0
+    },
+    "zsev" : {
+      "favourites" : 1,
+      "owned" : 0
+    }
+  },
+  "counted" : "2026-12-17T08:20:32Z",
+  "live" : false,
+  "minimumToShow" : 1
+}
