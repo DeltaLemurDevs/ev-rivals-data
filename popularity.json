@@ -1,5 +1,9 @@
 {
   "cars" : {
+    "avenger-23-e-summit" : {
+      "favourites" : 1,
+      "owned" : 0
+    },
     "cupra-raval-v2-52kwh" : {
       "favourites" : 1,
       "owned" : 0
@@ -21,11 +25,11 @@
       "owned" : 0
     },
     "zsev" : {
-      "favourites" : 1,
+      "favourites" : 2,
       "owned" : 0
     }
   },
-  "counted" : "2026-12-17T08:45:33Z",
+  "counted" : "2026-12-17T20:13:58Z",
   "live" : false,
   "minimumToShow" : 1
 }
