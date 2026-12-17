@@ -4,11 +4,11 @@
       "favourites" : 1,
       "owned" : 0
     },
-    "kia-ev6-84kwh-gt-line-awd" : {
+    "ev2" : {
       "favourites" : 1,
       "owned" : 0
     },
-    "kia-ev9-99kwh-gt-line-s-awd-7-seats" : {
+    "kia-ev6-84kwh-gt-line-awd" : {
       "favourites" : 1,
       "owned" : 0
     },
@@ -25,7 +25,7 @@
       "owned" : 0
     }
   },
-  "counted" : "2026-12-17T08:20:32Z",
+  "counted" : "2026-12-17T08:45:33Z",
   "live" : false,
   "minimumToShow" : 1
 }
