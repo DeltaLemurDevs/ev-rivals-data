@@ -3,6 +3,13 @@
     "strada"
   ],
   "schemaVersion" : 1,
+  "stradaColours" : {
+    "garage" : {
+      "backgroundLight" : "#ADADAD",
+      "pinLight" : "#858585",
+      "wide" : "#C2C2C2"
+    }
+  },
   "torqueAccents" : {
     "blue" : "#D32222",
     "orange" : "#FB8500",
@@ -10,5 +17,5 @@
     "red" : "#FDC921",
     "yellow" : "#255F85"
   },
-  "updated" : "2026-12-11"
+  "updated" : "2026-12-18"
 }
