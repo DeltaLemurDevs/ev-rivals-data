@@ -3,6 +3,9 @@
     "strada"
   ],
   "schemaVersion" : 1,
+  "stradaAccents" : {
+    "favourites" : "#B51A00"
+  },
   "stradaColours" : {
     "backgroundLight" : "#C2C2C2",
     "pinDark" : "#5C5C5C",
