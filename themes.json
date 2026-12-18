@@ -4,6 +4,7 @@
   ],
   "schemaVersion" : 1,
   "stradaAccents" : {
+    "compare" : "#93E3FD",
     "favourites" : "#B51A00"
   },
   "stradaColours" : {
