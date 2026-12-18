@@ -1,5 +1,9 @@
 {
   "cars" : {
+    "ariya-26-63" : {
+      "favourites" : 1,
+      "owned" : 0
+    },
     "avenger-23-e-summit" : {
       "favourites" : 1,
       "owned" : 0
@@ -29,11 +33,11 @@
       "owned" : 0
     },
     "zsev" : {
-      "favourites" : 1,
+      "favourites" : 2,
       "owned" : 0
     }
   },
-  "counted" : "2026-12-18T13:06:28Z",
+  "counted" : "2026-12-18T22:24:51Z",
   "live" : true,
   "minimumToShow" : 1
 }
