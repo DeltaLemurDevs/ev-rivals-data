@@ -4,7 +4,7 @@
   ],
   "schemaVersion" : 1,
   "stradaAccents" : {
-    "compare" : "#93E3FD",
+    "compare" : "#438CB4",
     "favourites" : "#B51A00"
   },
   "stradaColours" : {
@@ -21,5 +21,5 @@
     "red" : "#FDC921",
     "yellow" : "#255F85"
   },
-  "updated" : "2026-12-18"
+  "updated" : "2026-12-19"
 }
