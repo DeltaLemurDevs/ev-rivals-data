@@ -5,7 +5,8 @@
   "schemaVersion" : 1,
   "stradaAccents" : {
     "compare" : "#438CB4",
-    "favourites" : "#B51A00"
+    "favourites" : "#B51A00",
+    "garage" : "#B7D3C2"
   },
   "stradaColours" : {
     "backgroundLight" : "#C2C2C2",
