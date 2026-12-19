@@ -6,7 +6,8 @@
   "stradaAccents" : {
     "compare" : "#438CB4",
     "favourites" : "#B51A00",
-    "garage" : "#B7D3C2"
+    "garage" : "#B7D3C2",
+    "profile" : "#EFE3AA"
   },
   "stradaColours" : {
     "backgroundLight" : "#C2C2C2",
