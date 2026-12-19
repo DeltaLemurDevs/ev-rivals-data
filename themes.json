@@ -11,6 +11,7 @@
     "profile" : "#EFE3AA"
   },
   "stradaColours" : {
+    "backgroundDark" : "#00191A",
     "backgroundLight" : "#C2C2C2",
     "pinDark" : "#5C5C5C",
     "pinLight" : "#5C5C5C",
