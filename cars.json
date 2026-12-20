@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "app": "EV Rivals",
   "market": "UK",
   "currency": "GBP",
@@ -4182,7 +4182,7 @@
       "priceBasis": "current",
       "checked": "2026-12-12",
       "sources": [
-        "https://www.kia.com/uk"
+        "https://cupra.com"
       ],
       "classification": {
         "segment": "B",
@@ -4222,44 +4222,60 @@
           }
         },
         "range": {
-          "value": 275,
-          "status": "unconfirmed",
-          "confirmation": null
+          "value": 273,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "battery": {
           "value": 52,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "dc": {
           "value": 105,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "power": {
-          "value": 208,
-          "status": "unconfirmed",
-          "confirmation": null
+          "value": 211,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "torque": {
           "value": 290,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "zero62": {
           "value": 7.1,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "top": {
           "value": 99,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "boot": {
           "value": 441,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "bootMax": {
           "value": null,
@@ -4267,29 +4283,39 @@
           "confirmation": null
         },
         "weight": {
-          "value": 1540,
-          "status": "unconfirmed",
-          "confirmation": null
+          "value": 1610,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "insuranceGroup": {
           "value": 20,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "length": {
           "value": 4046,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "width": {
           "value": 1784,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "ac": {
-          "value": null,
-          "status": "unknown",
-          "confirmation": null
+          "value": 11,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "tax": {
           "value": null,
@@ -4303,6 +4329,12 @@
         "focus": 0.5,
         "focusWide": 0.5,
         "licence": "ai-illustration"
+      },
+      "extras": {
+        "vehicleToLoad": true,
+        "appleCarPlay": true,
+        "androidAuto": true,
+        "adaptiveCruiseControl": true
       }
     },
     {
