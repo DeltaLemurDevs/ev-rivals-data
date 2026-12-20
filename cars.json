@@ -4182,7 +4182,8 @@
       "priceBasis": "current",
       "checked": "2026-12-12",
       "sources": [
-        "https://cupra.com"
+        "https://cupra.com",
+        "https://www.autocar.co.uk/car-review/cupra"
       ],
       "classification": {
         "segment": "B",
@@ -4278,9 +4279,11 @@
           }
         },
         "bootMax": {
-          "value": null,
-          "status": "unknown",
-          "confirmation": null
+          "value": 1240,
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "weight": {
           "value": 1610,
