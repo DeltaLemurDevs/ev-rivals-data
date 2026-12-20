@@ -3386,7 +3386,7 @@
       "id": "megane-e-tech-26-techno",
       "make": "Renault",
       "model": "Megane E-Tech",
-      "version": "Techno",
+      "version": "Techno Comfort",
       "modelYear": 2027,
       "onSale": {
         "from": 2026,
@@ -3488,8 +3488,10 @@
         },
         "bootMax": {
           "value": 1332,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "weight": {
           "value": 1814,
@@ -3500,8 +3502,10 @@
         },
         "insuranceGroup": {
           "value": 26,
-          "status": "unconfirmed",
-          "confirmation": null
+          "status": "confirmed",
+          "confirmation": {
+            "on": "2026-12-20"
+          }
         },
         "length": {
           "value": 4199,
@@ -3538,7 +3542,10 @@
         "focus": 0.5,
         "focusWide": 0.7020622491836548,
         "licence": "ai-illustration"
-      }
+      },
+      "sources": [
+        "https://renault.co.uk"
+      ]
     },
     {
       "id": "kia-ev2-61kwh-gt-line",
