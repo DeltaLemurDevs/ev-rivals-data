@@ -4467,9 +4467,10 @@
       "image": {
         "file": "images/kia-ev6-84kwh-gt-line-awd-20261216042834.jpg",
         "fileDark": "images/kia-ev6-84kwh-gt-line-awd-20261216042834-dark.jpg",
-        "focus": 0.5020201802253723,
+        "focus": 0.5010100603103638,
         "focusWide": 0.5,
-        "licence": "ai-illustration"
+        "licence": "ai-illustration",
+        "zoom": 0.9
       },
       "imageRear": {
         "file": "images/kia-ev6-84kwh-gt-line-awd-20261216042914-rear.jpg",
