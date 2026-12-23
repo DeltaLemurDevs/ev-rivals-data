@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "app": "EV Rivals",
   "market": "UK",
   "currency": "GBP",
@@ -3716,7 +3716,7 @@
       },
       "status": "current",
       "priceBasis": "current",
-      "checked": "2026-11-23",
+      "checked": "2026-12-23",
       "sources": [
         "https://www.kia.com/uk"
       ],
@@ -3755,10 +3755,12 @@
           }
         },
         "range": {
-          "value": 275,
+          "value": 257,
           "status": "confirmed",
           "confirmation": {
-            "on": "2026-11-23"
+            "on": "2026-12-23",
+            "source": "kia.com",
+            "by": "AI Monitor"
           }
         },
         "battery": {
