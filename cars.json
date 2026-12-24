@@ -4470,6 +4470,13 @@
         "focus": 0.49898985028266907,
         "focusWide": 0.5020201802253723,
         "licence": "ai-illustration"
+      },
+      "imageRear": {
+        "file": "images/kia-ev6-84kwh-gt-line-awd-20261224102821-rear.jpg",
+        "fileDark": "images/kia-ev6-84kwh-gt-line-awd-20261224102821-rear-dark.jpg",
+        "focus": 0.5,
+        "focusWide": 0.7020202279090881,
+        "licence": "ai-illustration"
       }
     },
     {
