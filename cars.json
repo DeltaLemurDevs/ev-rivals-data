@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "app": "EV Rivals",
   "market": "UK",
   "currency": "GBP",
@@ -4466,7 +4466,6 @@
       },
       "image": {
         "file": "images/kia-ev6-84kwh-gt-line-awd-20261216042834.jpg",
-        "fileDark": "images/kia-ev6-84kwh-gt-line-awd-20261216042834-dark.jpg",
         "focus": 0.5010100603103638,
         "focusWide": 0.5,
         "licence": "ai-illustration",
