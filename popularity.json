@@ -4,23 +4,11 @@
       "favourites" : 1,
       "owned" : 0
     },
-    "avenger-23-e-summit" : {
-      "favourites" : 1,
-      "owned" : 0
-    },
     "cupra-raval-v2-52kwh" : {
       "favourites" : 1,
       "owned" : 0
     },
     "ev2" : {
-      "favourites" : 1,
-      "owned" : 0
-    },
-    "kia-ev3-gt-81kwh-awd" : {
-      "favourites" : 1,
-      "owned" : 0
-    },
-    "kia-ev6-84kwh-gt-line-awd" : {
       "favourites" : 1,
       "owned" : 0
     },
@@ -33,11 +21,11 @@
       "owned" : 0
     },
     "zsev" : {
-      "favourites" : 2,
+      "favourites" : 1,
       "owned" : 0
     }
   },
-  "counted" : "2026-12-20T19:06:25Z",
+  "counted" : "2026-12-24T10:29:34Z",
   "live" : true,
   "minimumToShow" : 1
 }
